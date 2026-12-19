@@ -1,0 +1,20 @@
+.DS_Store
+.build/
+.codex/
+.memsearch/
+AGENTS.md
+dist/
+xcuserdata/
+*.xcuserstate
+
+# Local design drafts & working documents
+docs/design/
+Underpleat-AppIcon/
+Underpleat-AppIcon-GPT-Image/
+Underpleat-AppIcon設計說明.md
+Underpleat-品牌理念.md
+
+# Local vault, encrypted backups & recovery cards
+*.pwcf
+*.udpt
+Underpleat-Recovery-Words*.txt

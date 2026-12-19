@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "dd9968aa722087667fae1cbc4bbf4fa87760c7c9",
+  "sourceWorkingTreeDirty": true,
+  "capturedLocales": [
+    "en",
+    "ja",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "capturedScenes": [
+    "overview-light",
+    "overview-dark",
+    "phone-light",
+    "bankcard-light",
+    "privacy-dark"
+  ],
+  "capturedAt": "2026-12-18T22:59:25-08:00",
+  "fixtureSHA256": "6ac076a748bfbdc7c7e87a795526661829c3fa102f56e95df11d0e98e73acc96",
+  "sampleCardCount": 17,
+  "sampleDataOnly": true,
+  "captureMethod": "macOS screencapture of native preview windows",
+  "images": [
+    {
+      "file": "en/overview-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 535985,
+      "sha256": "d57169273f64c505f474ca2654d94a4a87a064927975bf7b8c9de873c4d4ba48"
+    },
+    {
+      "file": "en/overview-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 483162,
+      "sha256": "082202135f1337f620d1802ab13cdab642852b1319fa235b5a7bbdfa7046b736"
+    },
+    {
+      "file": "en/phone-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 514463,
+      "sha256": "7ea80f9864a3cce506f514a22d2568f643b6079c95bc702be934a458a6b8cbfd"
+    },
+    {
+      "file": "en/bankcard-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 432993,
+      "sha256": "9b4a4ee056ae109378dde83bcc49859aa8725f81760a86a245de1f7fcda1c061"
+    },
+    {
+      "file": "en/privacy-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 513461,
+      "sha256": "0285fe461ce5a5d9a10dec94cdd357bdd8b71cb381e5365cc5b537875d570317"
+    },
+    {
+      "file": "ja/overview-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 556228,
+      "sha256": "ee5175a7b4e327e7919cd57c4b900ffa39d466b6d59108471e7851482569648a"
+    },
+    {
+      "file": "ja/overview-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 502711,
+      "sha256": "a5e30af9f496021e92a2f63c97fefa0af9af1189de1278d0b680c458bb1d79ba"
+    },
+    {
+      "file": "ja/phone-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 542016,
+      "sha256": "352df2ec07925d1081ee2536059d066842fa9d04a7f24ffba810abe15bce790f"
+    },
+    {
+      "file": "ja/bankcard-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 453910,
+      "sha256": "999dd1985e23461ecca8ec2b5d3ec77bcea10fd368424db0683b2da8260565c3"
+    },
+    {
+      "file": "ja/privacy-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 536858,
+      "sha256": "0e9003e5bd877da2b0c3d18df9a9d12d3b065c1f841c128979bda66601de6c37"
+    },
+    {
+      "file": "zh-Hant/overview-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 538235,
+      "sha256": "7a91a3cff39a0c124521d1147eae76a3080422d403eb883a6a8e6f669716d793"
+    },
+    {
+      "file": "zh-Hant/overview-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 485670,
+      "sha256": "e5aebef74b8540667418a75b2814f5513e8e43aa45b6564c9bd77cb30fcb47fc"
+    },
+    {
+      "file": "zh-Hant/phone-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 528732,
+      "sha256": "614058a5870946301fc24a0383fbfdecd848f68cd9982178688e49772e017273"
+    },
+    {
+      "file": "zh-Hant/bankcard-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 439170,
+      "sha256": "d0dce852f9d71384ee5106255c4cc45c2aa9dc53c328a5ad1fe383d1c2b1f5fd"
+    },
+    {
+      "file": "zh-Hant/privacy-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 515520,
+      "sha256": "54add0d41268cbf7d9b53cb94555e04ac8ff47d545ffb9b44dc1573fdd8dc904"
+    },
+    {
+      "file": "zh-Hans/overview-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 518193,
+      "sha256": "ebcb343b1b4eccbd26ee28305b9f8c301f9917858465f78492eb6acdc1b26c9e"
+    },
+    {
+      "file": "zh-Hans/overview-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 468843,
+      "sha256": "7ba89950a0c6717aa178d763eadf3e8772a2e2a7c12459983a39bbf11a29f733"
+    },
+    {
+      "file": "zh-Hans/phone-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 503739,
+      "sha256": "94d77174508415b15f0b9894e609856e25583eb81183cdd2864d478571a247c0"
+    },
+    {
+      "file": "zh-Hans/bankcard-light.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 421802,
+      "sha256": "3c09590872dbcc5d78bfc3a48eaefdf69c2891c4b9b885380ecd681ac40184de"
+    },
+    {
+      "file": "zh-Hans/privacy-dark.png",
+      "width": 2720,
+      "height": 1800,
+      "bytes": 497336,
+      "sha256": "293806051ba00c63c3e85ee0d713756d348e9aa44c9808d518722ab86c0a4346"
+    }
+  ]
+}

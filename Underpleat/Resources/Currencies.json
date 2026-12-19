@@ -1,0 +1,1175 @@
+[
+  {
+    "aliases" : [
+      "迪拉姆",
+      "阿聯酋迪拉姆",
+      "ディルハム",
+      "Dirham",
+      "UAE",
+      "Dubai",
+      "杜拜",
+      "迪拜"
+    ],
+    "code" : "AED",
+    "rank" : 29,
+    "region" : "AE",
+    "symbol" : "AED"
+  },
+  {
+    "code" : "AFN",
+    "region" : "AF",
+    "symbol" : "AFN"
+  },
+  {
+    "code" : "ALL",
+    "region" : "AL",
+    "symbol" : "ALL"
+  },
+  {
+    "code" : "AMD",
+    "region" : "AM",
+    "symbol" : "֏"
+  },
+  {
+    "code" : "AOA",
+    "region" : "AO",
+    "symbol" : "AOA"
+  },
+  {
+    "aliases" : [
+      "阿根廷披索",
+      "阿根廷比索",
+      "アルゼンチンペソ",
+      "Argentina",
+      "阿根廷"
+    ],
+    "code" : "ARS",
+    "rank" : 27,
+    "region" : "AR",
+    "symbol" : "ARS"
+  },
+  {
+    "aliases" : [
+      "$",
+      "澳幣",
+      "澳币",
+      "澳元",
+      "豪ドル",
+      "Australia"
+    ],
+    "code" : "AUD",
+    "rank" : 10,
+    "region" : "AU",
+    "symbol" : "A$"
+  },
+  {
+    "code" : "AWG",
+    "region" : "AW",
+    "symbol" : "AWG"
+  },
+  {
+    "code" : "AZN",
+    "region" : "AZ",
+    "symbol" : "₼"
+  },
+  {
+    "code" : "BAM",
+    "region" : "BA",
+    "symbol" : "BAM"
+  },
+  {
+    "code" : "BBD",
+    "region" : "BB",
+    "symbol" : "BBD"
+  },
+  {
+    "code" : "BDT",
+    "region" : "BD",
+    "symbol" : "৳"
+  },
+  {
+    "code" : "BGN",
+    "region" : "BG",
+    "symbol" : "BGN"
+  },
+  {
+    "code" : "BHD",
+    "decimals" : 3,
+    "region" : "BH",
+    "symbol" : "BHD"
+  },
+  {
+    "code" : "BIF",
+    "decimals" : 0,
+    "region" : "BI",
+    "symbol" : "BIF"
+  },
+  {
+    "code" : "BMD",
+    "region" : "BM",
+    "symbol" : "BMD"
+  },
+  {
+    "code" : "BND",
+    "region" : "BN",
+    "symbol" : "BND"
+  },
+  {
+    "code" : "BOB",
+    "region" : "BO",
+    "symbol" : "BOB"
+  },
+  {
+    "aliases" : [
+      "雷亞爾",
+      "雷亚尔",
+      "巴西幣",
+      "巴西币",
+      "レアル",
+      "Real",
+      "Brazil",
+      "巴西"
+    ],
+    "code" : "BRL",
+    "rank" : 20,
+    "region" : "BR",
+    "symbol" : "R$"
+  },
+  {
+    "code" : "BSD",
+    "region" : "BS",
+    "symbol" : "BSD"
+  },
+  {
+    "code" : "BTN",
+    "region" : "BT",
+    "symbol" : "BTN"
+  },
+  {
+    "code" : "BWP",
+    "region" : "BW",
+    "symbol" : "BWP"
+  },
+  {
+    "code" : "BYN",
+    "region" : "BY",
+    "symbol" : "BYN"
+  },
+  {
+    "code" : "BZD",
+    "region" : "BZ",
+    "symbol" : "BZD"
+  },
+  {
+    "aliases" : [
+      "$",
+      "加幣",
+      "加币",
+      "加元",
+      "加拿大元",
+      "Canada"
+    ],
+    "code" : "CAD",
+    "rank" : 11,
+    "region" : "CA",
+    "symbol" : "CA$"
+  },
+  {
+    "code" : "CDF",
+    "region" : "CD",
+    "symbol" : "CDF"
+  },
+  {
+    "aliases" : [
+      "瑞郎",
+      "瑞士法郎",
+      "スイスフラン",
+      "Swiss Franc",
+      "Switzerland"
+    ],
+    "code" : "CHF",
+    "rank" : 12,
+    "region" : "CH",
+    "symbol" : "CHF"
+  },
+  {
+    "aliases" : [
+      "智利披索",
+      "智利比索",
+      "Chile",
+      "智利"
+    ],
+    "code" : "CLP",
+    "decimals" : 0,
+    "region" : "CL",
+    "symbol" : "CLP"
+  },
+  {
+    "aliases" : [
+      "¥",
+      "￥",
+      "RMB",
+      "人民幣",
+      "人民币",
+      "元",
+      "人民元",
+      "中国",
+      "中國",
+      "China"
+    ],
+    "code" : "CNY",
+    "rank" : 3,
+    "region" : "CN",
+    "symbol" : "CN¥"
+  },
+  {
+    "aliases" : [
+      "哥倫比亞披索",
+      "哥伦比亚比索",
+      "Colombia",
+      "哥倫比亞",
+      "哥伦比亚"
+    ],
+    "code" : "COP",
+    "region" : "CO",
+    "symbol" : "COP"
+  },
+  {
+    "code" : "CRC",
+    "region" : "CR",
+    "symbol" : "₡"
+  },
+  {
+    "code" : "CUP",
+    "region" : "CU",
+    "symbol" : "CUP"
+  },
+  {
+    "code" : "CVE",
+    "region" : "CV",
+    "symbol" : "CVE"
+  },
+  {
+    "aliases" : [
+      "捷克克朗",
+      "Czechia",
+      "捷克"
+    ],
+    "code" : "CZK",
+    "region" : "CZ",
+    "symbol" : "Kč"
+  },
+  {
+    "code" : "DJF",
+    "decimals" : 0,
+    "region" : "DJ",
+    "symbol" : "DJF"
+  },
+  {
+    "aliases" : [
+      "丹麥克朗",
+      "丹麦克朗",
+      "クローネ",
+      "Denmark",
+      "丹麥",
+      "丹麦"
+    ],
+    "code" : "DKK",
+    "rank" : 25,
+    "region" : "DK",
+    "symbol" : "DKK"
+  },
+  {
+    "code" : "DOP",
+    "region" : "DO",
+    "symbol" : "DOP"
+  },
+  {
+    "code" : "DZD",
+    "region" : "DZ",
+    "symbol" : "DZD"
+  },
+  {
+    "aliases" : [
+      "埃及鎊",
+      "埃及镑",
+      "Egypt",
+      "埃及"
+    ],
+    "code" : "EGP",
+    "region" : "EG",
+    "symbol" : "EGP"
+  },
+  {
+    "code" : "ERN",
+    "region" : "ER",
+    "symbol" : "ERN"
+  },
+  {
+    "code" : "ETB",
+    "region" : "ET",
+    "symbol" : "ETB"
+  },
+  {
+    "aliases" : [
+      "歐元",
+      "欧元",
+      "ユーロ",
+      "Euro",
+      "Europe",
+      "EU",
+      "歐盟",
+      "欧盟",
+      "歐洲",
+      "欧洲"
+    ],
+    "code" : "EUR",
+    "rank" : 6,
+    "region" : "EU",
+    "symbol" : "€"
+  },
+  {
+    "code" : "FJD",
+    "region" : "FJ",
+    "symbol" : "FJD"
+  },
+  {
+    "code" : "FKP",
+    "region" : "FK",
+    "symbol" : "FKP"
+  },
+  {
+    "aliases" : [
+      "英鎊",
+      "英镑",
+      "ポンド",
+      "Pound",
+      "Sterling",
+      "UK",
+      "英國",
+      "英国"
+    ],
+    "code" : "GBP",
+    "rank" : 7,
+    "region" : "GB",
+    "symbol" : "£"
+  },
+  {
+    "code" : "GEL",
+    "region" : "GE",
+    "symbol" : "₾"
+  },
+  {
+    "code" : "GHS",
+    "region" : "GH",
+    "symbol" : "₵"
+  },
+  {
+    "code" : "GIP",
+    "region" : "GI",
+    "symbol" : "GIP"
+  },
+  {
+    "code" : "GMD",
+    "region" : "GM",
+    "symbol" : "GMD"
+  },
+  {
+    "code" : "GNF",
+    "decimals" : 0,
+    "region" : "GN",
+    "symbol" : "GNF"
+  },
+  {
+    "code" : "GTQ",
+    "region" : "GT",
+    "symbol" : "GTQ"
+  },
+  {
+    "code" : "GYD",
+    "region" : "GY",
+    "symbol" : "GYD"
+  },
+  {
+    "aliases" : [
+      "$",
+      "港幣",
+      "港币",
+      "港元",
+      "香港ドル",
+      "Hong Kong"
+    ],
+    "code" : "HKD",
+    "rank" : 5,
+    "region" : "HK",
+    "symbol" : "HK$"
+  },
+  {
+    "code" : "HNL",
+    "region" : "HN",
+    "symbol" : "HNL"
+  },
+  {
+    "code" : "HTG",
+    "region" : "HT",
+    "symbol" : "HTG"
+  },
+  {
+    "aliases" : [
+      "福林",
+      "Hungary",
+      "匈牙利"
+    ],
+    "code" : "HUF",
+    "region" : "HU",
+    "symbol" : "Ft"
+  },
+  {
+    "aliases" : [
+      "印尼盾",
+      "印尼盧比",
+      "ルピア",
+      "Rupiah",
+      "Indonesia",
+      "印尼"
+    ],
+    "code" : "IDR",
+    "rank" : 18,
+    "region" : "ID",
+    "symbol" : "Rp"
+  },
+  {
+    "aliases" : [
+      "謝克爾",
+      "谢克尔",
+      "シェケル",
+      "Shekel",
+      "Israel",
+      "以色列"
+    ],
+    "code" : "ILS",
+    "region" : "IL",
+    "symbol" : "₪"
+  },
+  {
+    "aliases" : [
+      "盧比",
+      "卢比",
+      "印度盧比",
+      "ルピー",
+      "Rupee",
+      "India",
+      "印度"
+    ],
+    "code" : "INR",
+    "rank" : 14,
+    "region" : "IN",
+    "symbol" : "₹"
+  },
+  {
+    "code" : "IQD",
+    "decimals" : 3,
+    "region" : "IQ",
+    "symbol" : "IQD"
+  },
+  {
+    "code" : "IRR",
+    "region" : "IR",
+    "symbol" : "IRR"
+  },
+  {
+    "code" : "ISK",
+    "decimals" : 0,
+    "region" : "IS",
+    "symbol" : "ISK"
+  },
+  {
+    "code" : "JMD",
+    "region" : "JM",
+    "symbol" : "JMD"
+  },
+  {
+    "code" : "JOD",
+    "decimals" : 3,
+    "region" : "JO",
+    "symbol" : "JOD"
+  },
+  {
+    "aliases" : [
+      "¥",
+      "￥",
+      "円",
+      "日圓",
+      "日元",
+      "日幣",
+      "日币",
+      "日本円",
+      "Yen",
+      "Japan"
+    ],
+    "code" : "JPY",
+    "decimals" : 0,
+    "rank" : 4,
+    "region" : "JP",
+    "symbol" : "JP¥"
+  },
+  {
+    "code" : "KES",
+    "region" : "KE",
+    "symbol" : "KES"
+  },
+  {
+    "code" : "KGS",
+    "region" : "KG",
+    "symbol" : "KGS"
+  },
+  {
+    "code" : "KHR",
+    "region" : "KH",
+    "symbol" : "៛"
+  },
+  {
+    "code" : "KMF",
+    "decimals" : 0,
+    "region" : "KM",
+    "symbol" : "KMF"
+  },
+  {
+    "code" : "KPW",
+    "region" : "KP",
+    "symbol" : "KPW"
+  },
+  {
+    "aliases" : [
+      "韓元",
+      "韩元",
+      "韓幣",
+      "韩币",
+      "ウォン",
+      "Won",
+      "Korea",
+      "韓國",
+      "韩国"
+    ],
+    "code" : "KRW",
+    "decimals" : 0,
+    "rank" : 9,
+    "region" : "KR",
+    "symbol" : "₩"
+  },
+  {
+    "code" : "KWD",
+    "decimals" : 3,
+    "region" : "KW",
+    "symbol" : "KWD"
+  },
+  {
+    "code" : "KYD",
+    "region" : "KY",
+    "symbol" : "KYD"
+  },
+  {
+    "code" : "KZT",
+    "region" : "KZ",
+    "symbol" : "₸"
+  },
+  {
+    "code" : "LAK",
+    "region" : "LA",
+    "symbol" : "₭"
+  },
+  {
+    "code" : "LBP",
+    "region" : "LB",
+    "symbol" : "LBP"
+  },
+  {
+    "code" : "LKR",
+    "region" : "LK",
+    "symbol" : "LKR"
+  },
+  {
+    "code" : "LRD",
+    "region" : "LR",
+    "symbol" : "LRD"
+  },
+  {
+    "code" : "LSL",
+    "region" : "LS",
+    "symbol" : "LSL"
+  },
+  {
+    "code" : "LYD",
+    "decimals" : 3,
+    "region" : "LY",
+    "symbol" : "LYD"
+  },
+  {
+    "code" : "MAD",
+    "region" : "MA",
+    "symbol" : "MAD"
+  },
+  {
+    "code" : "MDL",
+    "region" : "MD",
+    "symbol" : "MDL"
+  },
+  {
+    "code" : "MGA",
+    "region" : "MG",
+    "symbol" : "MGA"
+  },
+  {
+    "code" : "MKD",
+    "region" : "MK",
+    "symbol" : "MKD"
+  },
+  {
+    "code" : "MMK",
+    "region" : "MM",
+    "symbol" : "MMK"
+  },
+  {
+    "code" : "MNT",
+    "region" : "MN",
+    "symbol" : "₮"
+  },
+  {
+    "aliases" : [
+      "澳門幣",
+      "澳门元",
+      "澳門元",
+      "葡幣",
+      "Macau"
+    ],
+    "code" : "MOP",
+    "region" : "MO",
+    "symbol" : "MOP$"
+  },
+  {
+    "code" : "MRU",
+    "region" : "MR",
+    "symbol" : "MRU"
+  },
+  {
+    "code" : "MUR",
+    "region" : "MU",
+    "symbol" : "MUR"
+  },
+  {
+    "code" : "MVR",
+    "region" : "MV",
+    "symbol" : "MVR"
+  },
+  {
+    "code" : "MWK",
+    "region" : "MW",
+    "symbol" : "MWK"
+  },
+  {
+    "aliases" : [
+      "墨西哥披索",
+      "墨西哥比索",
+      "メキシコペソ",
+      "Mexico",
+      "墨西哥"
+    ],
+    "code" : "MXN",
+    "rank" : 21,
+    "region" : "MX",
+    "symbol" : "MX$"
+  },
+  {
+    "aliases" : [
+      "馬幣",
+      "马币",
+      "令吉",
+      "リンギット",
+      "Ringgit",
+      "Malaysia",
+      "馬來西亞",
+      "马来西亚"
+    ],
+    "code" : "MYR",
+    "rank" : 16,
+    "region" : "MY",
+    "symbol" : "RM"
+  },
+  {
+    "code" : "MZN",
+    "region" : "MZ",
+    "symbol" : "MZN"
+  },
+  {
+    "code" : "NAD",
+    "region" : "NA",
+    "symbol" : "NAD"
+  },
+  {
+    "aliases" : [
+      "奈拉",
+      "尼日利亚奈拉",
+      "ナイラ",
+      "Naira",
+      "Nigeria",
+      "奈及利亞",
+      "尼日利亚"
+    ],
+    "code" : "NGN",
+    "rank" : 28,
+    "region" : "NG",
+    "symbol" : "₦"
+  },
+  {
+    "code" : "NIO",
+    "region" : "NI",
+    "symbol" : "NIO"
+  },
+  {
+    "aliases" : [
+      "挪威克朗",
+      "クローネ",
+      "Krone",
+      "Norway",
+      "挪威"
+    ],
+    "code" : "NOK",
+    "rank" : 24,
+    "region" : "NO",
+    "symbol" : "NOK"
+  },
+  {
+    "code" : "NPR",
+    "region" : "NP",
+    "symbol" : "NPR"
+  },
+  {
+    "aliases" : [
+      "紐幣",
+      "纽币",
+      "紐元",
+      "新西兰元",
+      "New Zealand"
+    ],
+    "code" : "NZD",
+    "rank" : 22,
+    "region" : "NZ",
+    "symbol" : "NZ$"
+  },
+  {
+    "code" : "OMR",
+    "decimals" : 3,
+    "region" : "OM",
+    "symbol" : "OMR"
+  },
+  {
+    "code" : "PAB",
+    "region" : "PA",
+    "symbol" : "PAB"
+  },
+  {
+    "aliases" : [
+      "秘魯索爾",
+      "秘鲁索尔",
+      "Peru",
+      "秘魯",
+      "秘鲁"
+    ],
+    "code" : "PEN",
+    "region" : "PE",
+    "symbol" : "PEN"
+  },
+  {
+    "code" : "PGK",
+    "region" : "PG",
+    "symbol" : "PGK"
+  },
+  {
+    "aliases" : [
+      "披索",
+      "比索",
+      "菲律賓披索",
+      "ペソ",
+      "Peso",
+      "Philippines",
+      "菲律賓",
+      "菲律宾"
+    ],
+    "code" : "PHP",
+    "rank" : 19,
+    "region" : "PH",
+    "symbol" : "₱"
+  },
+  {
+    "aliases" : [
+      "巴基斯坦盧比",
+      "Pakistan",
+      "巴基斯坦"
+    ],
+    "code" : "PKR",
+    "region" : "PK",
+    "symbol" : "PKR"
+  },
+  {
+    "aliases" : [
+      "茲羅提",
+      "兹罗提",
+      "ズウォティ",
+      "Zloty",
+      "Poland",
+      "波蘭",
+      "波兰"
+    ],
+    "code" : "PLN",
+    "rank" : 26,
+    "region" : "PL",
+    "symbol" : "zł"
+  },
+  {
+    "code" : "PYG",
+    "decimals" : 0,
+    "region" : "PY",
+    "symbol" : "PYG"
+  },
+  {
+    "code" : "QAR",
+    "region" : "QA",
+    "symbol" : "QAR"
+  },
+  {
+    "code" : "RON",
+    "region" : "RO",
+    "symbol" : "RON"
+  },
+  {
+    "code" : "RSD",
+    "region" : "RS",
+    "symbol" : "RSD"
+  },
+  {
+    "aliases" : [
+      "盧布",
+      "卢布",
+      "ルーブル",
+      "Ruble",
+      "Russia",
+      "俄羅斯",
+      "俄罗斯"
+    ],
+    "code" : "RUB",
+    "region" : "RU",
+    "symbol" : "₽"
+  },
+  {
+    "code" : "RWF",
+    "decimals" : 0,
+    "region" : "RW",
+    "symbol" : "RWF"
+  },
+  {
+    "aliases" : [
+      "里亞爾",
+      "里亚尔",
+      "沙烏地里亞爾",
+      "リヤル",
+      "Riyal",
+      "Saudi Arabia",
+      "沙烏地",
+      "沙特"
+    ],
+    "code" : "SAR",
+    "rank" : 30,
+    "region" : "SA",
+    "symbol" : "SAR"
+  },
+  {
+    "code" : "SBD",
+    "region" : "SB",
+    "symbol" : "SBD"
+  },
+  {
+    "code" : "SCR",
+    "region" : "SC",
+    "symbol" : "SCR"
+  },
+  {
+    "code" : "SDG",
+    "region" : "SD",
+    "symbol" : "SDG"
+  },
+  {
+    "aliases" : [
+      "瑞典克朗",
+      "クローナ",
+      "Krona",
+      "Sweden",
+      "瑞典"
+    ],
+    "code" : "SEK",
+    "rank" : 23,
+    "region" : "SE",
+    "symbol" : "SEK"
+  },
+  {
+    "aliases" : [
+      "$",
+      "新幣",
+      "新币",
+      "坡幣",
+      "坡币",
+      "新加坡元",
+      "Singapore"
+    ],
+    "code" : "SGD",
+    "rank" : 8,
+    "region" : "SG",
+    "symbol" : "S$"
+  },
+  {
+    "code" : "SHP",
+    "region" : "SH",
+    "symbol" : "SHP"
+  },
+  {
+    "code" : "SLE",
+    "region" : "SL",
+    "symbol" : "SLE"
+  },
+  {
+    "code" : "SOS",
+    "region" : "SO",
+    "symbol" : "SOS"
+  },
+  {
+    "code" : "SRD",
+    "region" : "SR",
+    "symbol" : "SRD"
+  },
+  {
+    "code" : "SSP",
+    "region" : "SS",
+    "symbol" : "SSP"
+  },
+  {
+    "code" : "STN",
+    "region" : "ST",
+    "symbol" : "STN"
+  },
+  {
+    "code" : "SYP",
+    "region" : "SY",
+    "symbol" : "SYP"
+  },
+  {
+    "code" : "SZL",
+    "region" : "SZ",
+    "symbol" : "SZL"
+  },
+  {
+    "aliases" : [
+      "泰銖",
+      "泰铢",
+      "バーツ",
+      "Baht",
+      "Thailand",
+      "泰國",
+      "泰国"
+    ],
+    "code" : "THB",
+    "rank" : 15,
+    "region" : "TH",
+    "symbol" : "฿"
+  },
+  {
+    "code" : "TJS",
+    "region" : "TJ",
+    "symbol" : "TJS"
+  },
+  {
+    "code" : "TMT",
+    "region" : "TM",
+    "symbol" : "TMT"
+  },
+  {
+    "code" : "TND",
+    "decimals" : 3,
+    "region" : "TN",
+    "symbol" : "TND"
+  },
+  {
+    "code" : "TOP",
+    "region" : "TO",
+    "symbol" : "TOP"
+  },
+  {
+    "aliases" : [
+      "里拉",
+      "土耳其里拉",
+      "トルコリラ",
+      "Turkey",
+      "Türkiye",
+      "土耳其"
+    ],
+    "code" : "TRY",
+    "rank" : 13,
+    "region" : "TR",
+    "symbol" : "₺"
+  },
+  {
+    "code" : "TTD",
+    "region" : "TT",
+    "symbol" : "TTD"
+  },
+  {
+    "aliases" : [
+      "$",
+      "台幣",
+      "台币",
+      "新台幣",
+      "新台币",
+      "台湾元",
+      "台灣元",
+      "台湾ドル",
+      "Taiwan"
+    ],
+    "code" : "TWD",
+    "rank" : 2,
+    "region" : "TW",
+    "symbol" : "NT$"
+  },
+  {
+    "code" : "TZS",
+    "region" : "TZ",
+    "symbol" : "TZS"
+  },
+  {
+    "aliases" : [
+      "格里夫納",
+      "格里夫纳",
+      "フリヴニャ",
+      "Hryvnia",
+      "Ukraine",
+      "烏克蘭",
+      "乌克兰"
+    ],
+    "code" : "UAH",
+    "region" : "UA",
+    "symbol" : "₴"
+  },
+  {
+    "code" : "UGX",
+    "decimals" : 0,
+    "region" : "UG",
+    "symbol" : "UGX"
+  },
+  {
+    "aliases" : [
+      "$",
+      "美金",
+      "美元",
+      "米ドル",
+      "US Dollar",
+      "American Dollar",
+      "United States",
+      "美國",
+      "美国"
+    ],
+    "code" : "USD",
+    "rank" : 1,
+    "region" : "US",
+    "symbol" : "US$"
+  },
+  {
+    "code" : "UYU",
+    "region" : "UY",
+    "symbol" : "UYU"
+  },
+  {
+    "code" : "UZS",
+    "region" : "UZ",
+    "symbol" : "UZS"
+  },
+  {
+    "code" : "VES",
+    "region" : "VE",
+    "symbol" : "VES"
+  },
+  {
+    "aliases" : [
+      "越南盾",
+      "越盾",
+      "ドン",
+      "Dong",
+      "Vietnam",
+      "越南"
+    ],
+    "code" : "VND",
+    "decimals" : 0,
+    "rank" : 17,
+    "region" : "VN",
+    "symbol" : "₫"
+  },
+  {
+    "code" : "VUV",
+    "decimals" : 0,
+    "region" : "VU",
+    "symbol" : "VUV"
+  },
+  {
+    "code" : "WST",
+    "region" : "WS",
+    "symbol" : "WST"
+  },
+  {
+    "code" : "XAF",
+    "decimals" : 0,
+    "symbol" : "XAF"
+  },
+  {
+    "code" : "XCD",
+    "symbol" : "XCD"
+  },
+  {
+    "code" : "XCG",
+    "region" : "CW",
+    "symbol" : "XCG"
+  },
+  {
+    "code" : "XOF",
+    "decimals" : 0,
+    "symbol" : "XOF"
+  },
+  {
+    "code" : "XPF",
+    "decimals" : 0,
+    "symbol" : "XPF"
+  },
+  {
+    "code" : "YER",
+    "region" : "YE",
+    "symbol" : "YER"
+  },
+  {
+    "aliases" : [
+      "蘭特",
+      "兰特",
+      "ランド",
+      "Rand",
+      "South Africa",
+      "南非"
+    ],
+    "code" : "ZAR",
+    "region" : "ZA",
+    "symbol" : "R"
+  },
+  {
+    "code" : "ZMW",
+    "region" : "ZM",
+    "symbol" : "ZMW"
+  },
+  {
+    "code" : "ZWG",
+    "region" : "ZW",
+    "symbol" : "ZWG"
+  }
+]

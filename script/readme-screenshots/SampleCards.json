@@ -1,0 +1,118 @@
+{
+  "cards": [
+    {
+      "id": 1, "category": "login", "title": "GitHub", "favorite": true, "links": [3, 2],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [
+        {"fields": [{"kind": "username", "value": "alex-demo"}, {"kind": "password", "value": "DemoOnly!FoldedFox2026"}]},
+        {"title": {"en": "Website", "ja": "Webサイト", "zh-Hant": "網站", "zh-Hans": "网站"}, "fields": [{"kind": "url", "value": "https://github.com"}]}
+      ]
+    },
+    {
+      "id": 2, "category": "phone",
+      "title": {"en": "US personal number", "ja": "米国の個人用電話番号", "zh-Hant": "美國日常門號", "zh-Hans": "美国日常号码"},
+      "favorite": true, "region": "US", "balance": "35.00", "expiresInDays": 6, "cycleMonths": 1,
+      "links": [3], "tags": [{"en": "Travel", "ja": "旅行", "zh-Hant": "旅行", "zh-Hans": "旅行"}],
+      "sections": [{"fields": [{"kind": "phone", "value": "202 555 0147"}]}]
+    },
+    {
+      "id": 3, "category": "email",
+      "title": {"en": "Personal Gmail", "ja": "個人用Gmail", "zh-Hant": "個人 Gmail", "zh-Hans": "个人 Gmail"},
+      "favorite": true, "provider": "gmail",
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [{"kind": "email", "value": "alex.chen@example.com"}, {"kind": "password", "value": "DemoOnly!QuietDrawer42"}]}]
+    },
+    {
+      "id": 5, "category": "ai", "title": "Claude", "favorite": true, "provider": "claude", "links": [3, 2],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "email", "value": "alex.chen@example.com"}, {"kind": "password", "value": "DemoOnly!PaperLantern73"}, {"kind": "url", "value": "https://claude.ai"}]}]
+    },
+    {
+      "id": 6, "category": "ai", "title": "ChatGPT", "provider": "chatgpt", "links": [3],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "email", "value": "alex.chen@example.com"}, {"kind": "password", "value": "DemoOnly!MorningTea58"}, {"kind": "url", "value": "https://chatgpt.com"}]}]
+    },
+    {
+      "id": 7, "category": "login", "title": "Figma", "links": [3],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "username", "value": "alex.studio"}, {"kind": "password", "value": "DemoOnly!InkAndLinen19"}, {"kind": "url", "value": "https://figma.com"}]}]
+    },
+    {
+      "id": 8, "category": "login", "title": "Notion", "links": [11],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "username", "value": "studio@example.org"}, {"kind": "password", "value": "DemoOnly!SmallNotebook64"}, {"kind": "url", "value": "https://notion.so"}]}]
+    },
+    {
+      "id": 9, "category": "social", "title": "Instagram", "provider": "instagram", "links": [3, 2],
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [{"kind": "username", "value": "alex.demo.studio"}, {"kind": "password", "value": "DemoOnly!WindowGarden37"}]}]
+    },
+    {
+      "id": 10, "category": "login", "title": "Apple Account", "links": [3],
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [{"kind": "username", "value": "alex.chen@example.com"}, {"kind": "password", "value": "DemoOnly!OrchardPath28"}, {"kind": "url", "value": "https://account.apple.com"}]}]
+    },
+    {
+      "id": 11, "category": "email",
+      "title": {"en": "Studio Outlook", "ja": "仕事用Outlook", "zh-Hant": "工作室 Outlook", "zh-Hans": "工作室 Outlook"},
+      "provider": "outlook", "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "email", "value": "studio@example.org"}, {"kind": "password", "value": "DemoOnly!DeskLamp51"}]}]
+    },
+    {
+      "id": 14, "category": "identity",
+      "title": {"en": "Sample passport", "ja": "サンプルのパスポート", "zh-Hant": "示範護照", "zh-Hans": "示例护照"},
+      "tags": [{"en": "Travel", "ja": "旅行", "zh-Hant": "旅行", "zh-Hans": "旅行"}],
+      "sections": [{"fields": [
+        {"kind": "custom", "label": {"en": "Full name", "ja": "氏名", "zh-Hant": "姓名", "zh-Hans": "姓名"}, "value": "Alex Chen"},
+        {"kind": "custom", "label": {"en": "Document number", "ja": "証明書番号", "zh-Hant": "證件號碼", "zh-Hans": "证件号码"}, "value": "DEMO000001", "secret": true}
+      ]}]
+    },
+    {
+      "id": 15, "category": "wifi",
+      "title": {"en": "Home Wi-Fi", "ja": "自宅のWi-Fi", "zh-Hant": "家中 Wi-Fi", "zh-Hans": "家中 Wi-Fi"},
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [{"kind": "ssid", "value": "Quiet Studio 5G"}, {"kind": "password", "value": "DemoOnly!WarmLight82"}]}]
+    },
+    {
+      "id": 16, "category": "card",
+      "title": {"en": "Travel Visa · Demo", "ja": "旅行用Visa・サンプル", "zh-Hant": "旅遊信用卡・示範", "zh-Hans": "旅行信用卡・示例"},
+      "provider": "us-chase", "bankCardType": "credit",
+      "links": [3], "tags": [{"en": "Travel", "ja": "旅行", "zh-Hant": "旅行", "zh-Hans": "旅行"}],
+      "sections": [{"fields": [
+        {"kind": "custom", "label": {"en": "Cardholder", "ja": "カード名義人", "zh-Hant": "持卡人", "zh-Hans": "持卡人"}, "value": "ALEX CHEN"},
+        {"kind": "custom", "label": {"en": "Card number", "ja": "カード番号", "zh-Hant": "卡號", "zh-Hans": "卡号"}, "value": "4111 1111 1111 1111", "secret": true},
+        {"kind": "date", "label": {"en": "Expiry date", "ja": "有効期限", "zh-Hant": "到期日", "zh-Hans": "到期日"}, "value": "12/30"},
+        {"kind": "password", "label": {"en": "Security code", "ja": "セキュリティコード", "zh-Hant": "安全碼", "zh-Hans": "安全码"}, "value": "000"}
+      ]}]
+    },
+    {
+      "id": 20, "category": "card",
+      "title": {"en": "Everyday Debit · Demo", "ja": "普段用デビット・サンプル", "zh-Hant": "日常扣帳卡・示範", "zh-Hans": "日常借记卡・示例"},
+      "provider": "hk-hsbc", "bankCardType": "debit",
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [
+        {"kind": "custom", "label": {"en": "Cardholder", "ja": "カード名義人", "zh-Hant": "持卡人", "zh-Hans": "持卡人"}, "value": "ALEX CHEN"},
+        {"kind": "custom", "label": {"en": "Card number", "ja": "カード番号", "zh-Hant": "卡號", "zh-Hans": "卡号"}, "value": "5555 5555 5555 4444", "secret": true},
+        {"kind": "date", "label": {"en": "Expiry date", "ja": "有効期限", "zh-Hant": "到期日", "zh-Hans": "到期日"}, "value": "08/29"},
+        {"kind": "password", "label": {"en": "Security code", "ja": "セキュリティコード", "zh-Hant": "安全碼", "zh-Hans": "安全码"}, "value": "000"}
+      ]}]
+    },
+    {
+      "id": 17, "category": "license", "title": "CleanShot X", "links": [11],
+      "tags": [{"en": "Work", "ja": "仕事", "zh-Hant": "工作", "zh-Hans": "工作"}],
+      "sections": [{"fields": [{"kind": "username", "value": "studio@example.org"}, {"kind": "password", "value": "DEMO-LICENSE-NOT-VALID"}, {"kind": "url", "value": "https://cleanshot.com"}]}]
+    },
+    {
+      "id": 18, "category": "note",
+      "title": {"en": "Travel checklist", "ja": "旅行のチェックリスト", "zh-Hant": "旅行備忘", "zh-Hans": "旅行备忘"},
+      "tags": [{"en": "Travel", "ja": "旅行", "zh-Hant": "旅行", "zh-Hans": "旅行"}],
+      "sections": [{"fields": [{"kind": "note", "value": {"en": "Sample itinerary only. Check SIM renewal before departure; keep an encrypted backup on your own drive.", "ja": "サンプルの旅程です。出発前にSIMの更新日を確認し、手元のドライブに暗号化バックアップを保存しておきましょう。", "zh-Hant": "純示範行程。出發前確認門號續期，並在自己的硬碟保留一份加密備份。", "zh-Hans": "纯示例行程。出发前确认号码续期，并在自己的硬盘保留一份加密备份。"}}]}]
+    },
+    {
+      "id": 19, "category": "password",
+      "title": {"en": "Archive passphrase", "ja": "圧縮ファイルのパスワード", "zh-Hant": "封存檔密語", "zh-Hans": "归档文件口令"},
+      "tags": [{"en": "Personal", "ja": "個人用", "zh-Hant": "個人", "zh-Hans": "个人"}],
+      "sections": [{"fields": [{"kind": "password", "value": "demo-linen-fox-lantern-drawer"}]}]
+    }
+  ]
+}

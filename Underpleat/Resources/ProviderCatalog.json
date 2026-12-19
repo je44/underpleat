@@ -1,0 +1,1361 @@
+{
+  "email": [
+    {
+      "id": "",
+      "options": [
+        {
+          "id": "gmail",
+          "title": "Gmail",
+          "searchTerms": [
+            "googlemail.com"
+          ]
+        },
+        {
+          "id": "outlook",
+          "title": "Outlook.com",
+          "searchTerms": [
+            "Microsoft",
+            "live.com"
+          ]
+        },
+        {
+          "id": "hotmail",
+          "title": "Hotmail",
+          "searchTerms": [
+            "hotmail.com",
+            "MSN"
+          ]
+        },
+        {
+          "id": "icloud",
+          "title": "iCloud Mail",
+          "searchTerms": [
+            "Apple",
+            "me.com",
+            "mac.com"
+          ]
+        },
+        {
+          "id": "yahoo",
+          "title": "Yahoo Mail",
+          "searchTerms": [
+            "yahoo.com",
+            "ymail.com"
+          ]
+        },
+        {
+          "id": "proton",
+          "title": "Proton Mail",
+          "searchTerms": [
+            "proton.me",
+            "protonmail.com"
+          ]
+        },
+        {
+          "id": "fastmail",
+          "title": "Fastmail",
+          "searchTerms": []
+        },
+        {
+          "id": "tuta",
+          "title": "Tuta Mail",
+          "searchTerms": [
+            "Tutanota"
+          ]
+        },
+        {
+          "id": "hey",
+          "title": "HEY",
+          "searchTerms": [
+            "hey.com"
+          ]
+        },
+        {
+          "id": "aol",
+          "title": "AOL Mail",
+          "searchTerms": []
+        },
+        {
+          "id": "gmx",
+          "title": "GMX Mail",
+          "searchTerms": []
+        },
+        {
+          "id": "yandex",
+          "title": "Yandex Mail",
+          "searchTerms": []
+        },
+        {
+          "id": "mailru",
+          "title": "Mail.ru",
+          "searchTerms": []
+        },
+        {
+          "id": "qq",
+          "title": "QQ 郵箱",
+          "searchTerms": [
+            "qq.com",
+            "腾讯邮箱"
+          ],
+          "titleKey": "provider.name.qq"
+        },
+        {
+          "id": "foxmail",
+          "title": "Foxmail",
+          "searchTerms": [
+            "foxmail.com"
+          ]
+        },
+        {
+          "id": "163",
+          "title": "網易 163",
+          "searchTerms": [
+            "163.com",
+            "网易"
+          ],
+          "titleKey": "provider.name.163"
+        },
+        {
+          "id": "126",
+          "title": "網易 126",
+          "searchTerms": [
+            "126.com",
+            "网易"
+          ],
+          "titleKey": "provider.name.126"
+        },
+        {
+          "id": "yeah",
+          "title": "網易 Yeah.net",
+          "searchTerms": [
+            "网易"
+          ],
+          "titleKey": "provider.name.yeah"
+        },
+        {
+          "id": "sina",
+          "title": "新浪郵箱",
+          "searchTerms": [
+            "新浪邮箱",
+            "sina.com"
+          ],
+          "titleKey": "provider.name.sina"
+        },
+        {
+          "id": "aliyun",
+          "title": "阿里郵箱",
+          "searchTerms": [
+            "阿里邮箱",
+            "AliMail",
+            "aliyun.com"
+          ],
+          "titleKey": "provider.name.aliyun"
+        },
+        {
+          "id": "google-workspace",
+          "title": "Google Workspace",
+          "searchTerms": [
+            "G",
+            "Suite",
+            "business"
+          ]
+        },
+        {
+          "id": "exchange",
+          "title": "Microsoft 365 / Exchange",
+          "searchTerms": [
+            "Office",
+            "365",
+            "business"
+          ]
+        },
+        {
+          "id": "zoho",
+          "title": "Zoho Mail",
+          "searchTerms": []
+        },
+        {
+          "id": "tencent-exmail",
+          "title": "騰訊企業郵箱",
+          "searchTerms": [
+            "腾讯企业邮箱",
+            "exmail.qq.com"
+          ],
+          "titleKey": "provider.name.tencent-exmail"
+        }
+      ]
+    }
+  ],
+  "social": [
+    {
+      "id": "",
+      "options": [
+        {
+          "id": "wechat",
+          "title": "WeChat · 微信",
+          "searchTerms": [
+            "Weixin"
+          ]
+        },
+        {
+          "id": "qq",
+          "title": "QQ",
+          "searchTerms": [],
+          "titleKey": "provider.name.qq"
+        },
+        {
+          "id": "instagram",
+          "title": "Instagram",
+          "searchTerms": [
+            "IG"
+          ]
+        },
+        {
+          "id": "facebook",
+          "title": "Facebook",
+          "searchTerms": [
+            "Meta"
+          ]
+        },
+        {
+          "id": "threads",
+          "title": "Threads",
+          "searchTerms": []
+        },
+        {
+          "id": "x",
+          "title": "X / Twitter",
+          "searchTerms": [
+            "推特"
+          ]
+        },
+        {
+          "id": "tiktok",
+          "title": "TikTok",
+          "searchTerms": []
+        },
+        {
+          "id": "douyin",
+          "title": "抖音",
+          "searchTerms": [
+            "Douyin"
+          ]
+        },
+        {
+          "id": "rednote",
+          "title": "小紅書 · RedNote",
+          "searchTerms": [
+            "小红书",
+            "Xiaohongshu"
+          ]
+        },
+        {
+          "id": "weibo",
+          "title": "微博",
+          "searchTerms": [
+            "Sina",
+            "Weibo"
+          ]
+        },
+        {
+          "id": "bilibili",
+          "title": "Bilibili",
+          "searchTerms": [
+            "嗶哩嗶哩",
+            "哔哩哔哩"
+          ]
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube",
+          "searchTerms": []
+        },
+        {
+          "id": "whatsapp",
+          "title": "WhatsApp",
+          "searchTerms": []
+        },
+        {
+          "id": "telegram",
+          "title": "Telegram",
+          "searchTerms": []
+        },
+        {
+          "id": "line",
+          "title": "LINE",
+          "searchTerms": []
+        },
+        {
+          "id": "signal",
+          "title": "Signal",
+          "searchTerms": []
+        },
+        {
+          "id": "discord",
+          "title": "Discord",
+          "searchTerms": []
+        },
+        {
+          "id": "messenger",
+          "title": "Messenger",
+          "searchTerms": [
+            "Facebook"
+          ]
+        },
+        {
+          "id": "snapchat",
+          "title": "Snapchat",
+          "searchTerms": []
+        },
+        {
+          "id": "reddit",
+          "title": "Reddit",
+          "searchTerms": []
+        },
+        {
+          "id": "linkedin",
+          "title": "LinkedIn",
+          "searchTerms": [
+            "領英",
+            "领英"
+          ]
+        },
+        {
+          "id": "bluesky",
+          "title": "Bluesky",
+          "searchTerms": []
+        },
+        {
+          "id": "mastodon",
+          "title": "Mastodon",
+          "searchTerms": [
+            "Fediverse"
+          ]
+        },
+        {
+          "id": "pinterest",
+          "title": "Pinterest",
+          "searchTerms": []
+        },
+        {
+          "id": "tumblr",
+          "title": "Tumblr",
+          "searchTerms": []
+        },
+        {
+          "id": "twitch",
+          "title": "Twitch",
+          "searchTerms": []
+        },
+        {
+          "id": "zhihu",
+          "title": "知乎",
+          "searchTerms": [
+            "Zhihu"
+          ]
+        },
+        {
+          "id": "douban",
+          "title": "豆瓣",
+          "searchTerms": [
+            "Douban"
+          ]
+        },
+        {
+          "id": "kakao",
+          "title": "KakaoTalk",
+          "searchTerms": []
+        },
+        {
+          "id": "vk",
+          "title": "VK",
+          "searchTerms": [
+            "VKontakte"
+          ]
+        },
+        {
+          "id": "viber",
+          "title": "Viber",
+          "searchTerms": []
+        },
+        {
+          "id": "kuaishou",
+          "title": "快手 · Kwai",
+          "searchTerms": [
+            "Kuaishou"
+          ]
+        },
+        {
+          "id": "slack",
+          "title": "Slack",
+          "searchTerms": []
+        },
+        {
+          "id": "matrix",
+          "title": "Matrix / Element",
+          "searchTerms": []
+        }
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "id": "provider.group.assistant",
+      "options": [
+        {
+          "id": "chatgpt",
+          "title": "ChatGPT",
+          "searchTerms": [
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "claude",
+          "title": "Claude",
+          "searchTerms": [
+            "Anthropic"
+          ]
+        },
+        {
+          "id": "gemini",
+          "title": "Gemini",
+          "searchTerms": [
+            "Google",
+            "Bard"
+          ]
+        },
+        {
+          "id": "copilot",
+          "title": "Microsoft Copilot",
+          "searchTerms": [
+            "Bing"
+          ]
+        },
+        {
+          "id": "deepseek",
+          "title": "DeepSeek",
+          "searchTerms": [
+            "深度求索"
+          ]
+        },
+        {
+          "id": "grok",
+          "title": "Grok",
+          "searchTerms": [
+            "xAI"
+          ]
+        },
+        {
+          "id": "perplexity",
+          "title": "Perplexity",
+          "searchTerms": [
+            "search"
+          ]
+        },
+        {
+          "id": "qwen",
+          "title": "Qwen · 通義千問",
+          "searchTerms": [
+            "通义千问",
+            "Alibaba"
+          ]
+        },
+        {
+          "id": "kimi",
+          "title": "Kimi",
+          "searchTerms": [
+            "月之暗面",
+            "Moonshot"
+          ]
+        },
+        {
+          "id": "doubao",
+          "title": "豆包",
+          "searchTerms": [
+            "Doubao",
+            "ByteDance"
+          ]
+        },
+        {
+          "id": "yuanbao",
+          "title": "騰訊元寶",
+          "searchTerms": [
+            "腾讯元宝",
+            "Tencent",
+            "Yuanbao"
+          ]
+        },
+        {
+          "id": "ernie",
+          "title": "文心一言",
+          "searchTerms": [
+            "文小言",
+            "ERNIE",
+            "Baidu"
+          ]
+        },
+        {
+          "id": "zhipu",
+          "title": "智譜清言",
+          "searchTerms": [
+            "智谱清言",
+            "ChatGLM",
+            "Z.ai"
+          ]
+        },
+        {
+          "id": "lechat",
+          "title": "Le Chat",
+          "searchTerms": [
+            "Mistral"
+          ]
+        },
+        {
+          "id": "poe",
+          "title": "Poe",
+          "searchTerms": [
+            "Quora"
+          ]
+        },
+        {
+          "id": "meta-ai",
+          "title": "Meta AI",
+          "searchTerms": [
+            "Llama"
+          ]
+        },
+        {
+          "id": "character-ai",
+          "title": "Character.AI",
+          "searchTerms": [
+            "agents",
+            "companion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.coding",
+      "options": [
+        {
+          "id": "github-copilot",
+          "title": "GitHub Copilot",
+          "searchTerms": []
+        },
+        {
+          "id": "cursor",
+          "title": "Cursor",
+          "searchTerms": []
+        },
+        {
+          "id": "codex",
+          "title": "Codex",
+          "searchTerms": [
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "claude-code",
+          "title": "Claude Code",
+          "searchTerms": [
+            "Anthropic"
+          ]
+        },
+        {
+          "id": "windsurf",
+          "title": "Windsurf",
+          "searchTerms": [
+            "Codeium"
+          ]
+        },
+        {
+          "id": "kiro",
+          "title": "Kiro",
+          "searchTerms": [
+            "AWS",
+            "Amazon",
+            "Q"
+          ]
+        },
+        {
+          "id": "replit",
+          "title": "Replit Agent",
+          "searchTerms": []
+        },
+        {
+          "id": "lovable",
+          "title": "Lovable",
+          "searchTerms": []
+        },
+        {
+          "id": "v0",
+          "title": "v0",
+          "searchTerms": [
+            "Vercel"
+          ]
+        },
+        {
+          "id": "bolt",
+          "title": "Bolt.new",
+          "searchTerms": [
+            "StackBlitz"
+          ]
+        },
+        {
+          "id": "gemini-cli",
+          "title": "Gemini CLI",
+          "searchTerms": [
+            "Google"
+          ]
+        },
+        {
+          "id": "trae",
+          "title": "TRAE",
+          "searchTerms": [
+            "ByteDance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.image",
+      "options": [
+        {
+          "id": "midjourney",
+          "title": "Midjourney",
+          "searchTerms": []
+        },
+        {
+          "id": "adobe-firefly",
+          "title": "Adobe Firefly",
+          "searchTerms": [
+            "Photoshop"
+          ]
+        },
+        {
+          "id": "gpt-image",
+          "title": "GPT Image / DALL·E",
+          "searchTerms": [
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "imagen",
+          "title": "Imagen",
+          "searchTerms": [
+            "Google"
+          ]
+        },
+        {
+          "id": "ideogram",
+          "title": "Ideogram",
+          "searchTerms": []
+        },
+        {
+          "id": "leonardo",
+          "title": "Leonardo.Ai",
+          "searchTerms": []
+        },
+        {
+          "id": "stability",
+          "title": "Stability AI",
+          "searchTerms": [
+            "Stable",
+            "Diffusion"
+          ]
+        },
+        {
+          "id": "flux",
+          "title": "FLUX",
+          "searchTerms": [
+            "Black",
+            "Forest",
+            "Labs"
+          ]
+        },
+        {
+          "id": "recraft",
+          "title": "Recraft",
+          "searchTerms": []
+        },
+        {
+          "id": "comfyui",
+          "title": "ComfyUI",
+          "searchTerms": [
+            "diffusion",
+            "workflow"
+          ]
+        },
+        {
+          "id": "canva",
+          "title": "Canva Magic Studio",
+          "searchTerms": []
+        },
+        {
+          "id": "removebg",
+          "title": "remove.bg",
+          "searchTerms": [
+            "background",
+            "removal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.video",
+      "options": [
+        {
+          "id": "runway",
+          "title": "Runway",
+          "searchTerms": []
+        },
+        {
+          "id": "sora",
+          "title": "Sora",
+          "searchTerms": [
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "veo",
+          "title": "Veo",
+          "searchTerms": [
+            "Google",
+            "Flow"
+          ]
+        },
+        {
+          "id": "kling",
+          "title": "Kling · 可靈",
+          "searchTerms": [
+            "可灵",
+            "Kuaishou"
+          ]
+        },
+        {
+          "id": "pika",
+          "title": "Pika",
+          "searchTerms": []
+        },
+        {
+          "id": "luma",
+          "title": "Luma Dream Machine",
+          "searchTerms": []
+        },
+        {
+          "id": "seedance",
+          "title": "Seedance",
+          "searchTerms": [
+            "即夢",
+            "即梦",
+            "Dreamina",
+            "ByteDance"
+          ]
+        },
+        {
+          "id": "hailuo",
+          "title": "海螺 AI",
+          "searchTerms": [
+            "Hailuo",
+            "MiniMax"
+          ]
+        },
+        {
+          "id": "heygen",
+          "title": "HeyGen",
+          "searchTerms": []
+        },
+        {
+          "id": "synthesia",
+          "title": "Synthesia",
+          "searchTerms": []
+        },
+        {
+          "id": "pippit",
+          "title": "Pippit",
+          "searchTerms": [
+            "CapCut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.audio",
+      "options": [
+        {
+          "id": "suno",
+          "title": "Suno",
+          "searchTerms": [
+            "music"
+          ]
+        },
+        {
+          "id": "udio",
+          "title": "Udio",
+          "searchTerms": [
+            "music"
+          ]
+        },
+        {
+          "id": "ace-step",
+          "title": "ACE-Step",
+          "searchTerms": [
+            "local",
+            "music"
+          ]
+        },
+        {
+          "id": "elevenlabs",
+          "title": "ElevenLabs",
+          "searchTerms": [
+            "voice"
+          ]
+        },
+        {
+          "id": "descript",
+          "title": "Descript",
+          "searchTerms": [
+            "voice",
+            "transcription"
+          ]
+        },
+        {
+          "id": "adobe-podcast",
+          "title": "Adobe Podcast",
+          "searchTerms": [
+            "audio"
+          ]
+        },
+        {
+          "id": "whisper",
+          "title": "Whisper",
+          "searchTerms": [
+            "OpenAI",
+            "transcription"
+          ]
+        },
+        {
+          "id": "fish-audio",
+          "title": "Fish Audio",
+          "searchTerms": [
+            "voice"
+          ]
+        },
+        {
+          "id": "murf",
+          "title": "Murf",
+          "searchTerms": [
+            "voice"
+          ]
+        },
+        {
+          "id": "lalal",
+          "title": "LALAL.AI",
+          "searchTerms": [
+            "stem",
+            "separation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.productivity",
+      "options": [
+        {
+          "id": "notion-ai",
+          "title": "Notion AI",
+          "searchTerms": []
+        },
+        {
+          "id": "notebooklm",
+          "title": "NotebookLM",
+          "searchTerms": [
+            "Google"
+          ]
+        },
+        {
+          "id": "grammarly",
+          "title": "Grammarly",
+          "searchTerms": [
+            "writing"
+          ]
+        },
+        {
+          "id": "deepl",
+          "title": "DeepL",
+          "searchTerms": [
+            "translation"
+          ]
+        },
+        {
+          "id": "gamma",
+          "title": "Gamma",
+          "searchTerms": [
+            "slides",
+            "presentation"
+          ]
+        },
+        {
+          "id": "otter",
+          "title": "Otter.ai",
+          "searchTerms": [
+            "meeting",
+            "transcription"
+          ]
+        },
+        {
+          "id": "fireflies",
+          "title": "Fireflies.ai",
+          "searchTerms": [
+            "meeting",
+            "transcription"
+          ]
+        },
+        {
+          "id": "elicit",
+          "title": "Elicit",
+          "searchTerms": [
+            "research"
+          ]
+        },
+        {
+          "id": "consensus",
+          "title": "Consensus",
+          "searchTerms": [
+            "research"
+          ]
+        },
+        {
+          "id": "zapier",
+          "title": "Zapier AI",
+          "searchTerms": [
+            "automation"
+          ]
+        },
+        {
+          "id": "n8n",
+          "title": "n8n",
+          "searchTerms": [
+            "automation",
+            "agents"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.development",
+      "options": [
+        {
+          "id": "openai-api",
+          "title": "OpenAI API",
+          "searchTerms": [
+            "platform"
+          ]
+        },
+        {
+          "id": "anthropic-api",
+          "title": "Anthropic API",
+          "searchTerms": [
+            "Claude",
+            "Console"
+          ]
+        },
+        {
+          "id": "google-ai-studio",
+          "title": "Google AI Studio / Vertex AI",
+          "searchTerms": [
+            "Gemini"
+          ]
+        },
+        {
+          "id": "azure",
+          "title": "Azure AI Foundry",
+          "searchTerms": [
+            "Microsoft",
+            "Azure",
+            "OpenAI"
+          ]
+        },
+        {
+          "id": "bedrock",
+          "title": "Amazon Bedrock",
+          "searchTerms": [
+            "AWS"
+          ]
+        },
+        {
+          "id": "openrouter",
+          "title": "OpenRouter",
+          "searchTerms": [
+            "API",
+            "gateway"
+          ]
+        },
+        {
+          "id": "hugging-face",
+          "title": "Hugging Face",
+          "searchTerms": [
+            "HF",
+            "model",
+            "hub"
+          ]
+        },
+        {
+          "id": "replicate",
+          "title": "Replicate",
+          "searchTerms": []
+        },
+        {
+          "id": "fal",
+          "title": "fal.ai",
+          "searchTerms": []
+        },
+        {
+          "id": "groq",
+          "title": "Groq",
+          "searchTerms": []
+        },
+        {
+          "id": "ollama",
+          "title": "Ollama",
+          "searchTerms": [
+            "local",
+            "models"
+          ]
+        },
+        {
+          "id": "lm-studio",
+          "title": "LM Studio",
+          "searchTerms": [
+            "local",
+            "models"
+          ]
+        },
+        {
+          "id": "dify",
+          "title": "Dify",
+          "searchTerms": [
+            "agents"
+          ]
+        },
+        {
+          "id": "langsmith",
+          "title": "LangSmith",
+          "searchTerms": [
+            "LangChain"
+          ]
+        },
+        {
+          "id": "open-webui",
+          "title": "Open WebUI",
+          "searchTerms": [
+            "local",
+            "models"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.streaming_media",
+      "options": [
+        {
+          "id": "netflix",
+          "title": "Netflix",
+          "searchTerms": [
+            "streaming",
+            "video",
+            "奈飛",
+            "網飛"
+          ]
+        },
+        {
+          "id": "spotify",
+          "title": "Spotify",
+          "searchTerms": [
+            "music",
+            "audio",
+            "音樂"
+          ]
+        },
+        {
+          "id": "youtube",
+          "title": "YouTube Premium",
+          "searchTerms": [
+            "Google",
+            "video",
+            "music"
+          ]
+        },
+        {
+          "id": "disney",
+          "title": "Disney+",
+          "searchTerms": [
+            "streaming",
+            "video",
+            "迪士尼"
+          ]
+        },
+        {
+          "id": "apple",
+          "title": "Apple One / TV+ / Music",
+          "searchTerms": [
+            "Apple",
+            "iTunes",
+            "App Store"
+          ]
+        },
+        {
+          "id": "bilibili",
+          "title": "Bilibili 大會員",
+          "searchTerms": [
+            "嗶哩嗶哩",
+            "哔哩哔哩",
+            "B站"
+          ]
+        },
+        {
+          "id": "twitch",
+          "title": "Twitch",
+          "searchTerms": [
+            "streaming",
+            "gaming"
+          ]
+        },
+        {
+          "id": "patreon",
+          "title": "Patreon",
+          "searchTerms": [
+            "creator",
+            "membership"
+          ]
+        },
+        {
+          "id": "substack",
+          "title": "Substack",
+          "searchTerms": [
+            "newsletter"
+          ]
+        },
+        {
+          "id": "medium",
+          "title": "Medium",
+          "searchTerms": [
+            "reading",
+            "articles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.cloud_storage",
+      "options": [
+        {
+          "id": "icloud",
+          "title": "iCloud+",
+          "searchTerms": [
+            "Apple",
+            "storage",
+            "雲端"
+          ]
+        },
+        {
+          "id": "google-workspace",
+          "title": "Google One / Workspace",
+          "searchTerms": [
+            "Google",
+            "Drive",
+            "storage"
+          ]
+        },
+        {
+          "id": "microsoft",
+          "title": "Microsoft 365",
+          "searchTerms": [
+            "Office",
+            "OneDrive"
+          ]
+        },
+        {
+          "id": "dropbox",
+          "title": "Dropbox",
+          "searchTerms": [
+            "cloud",
+            "storage"
+          ]
+        },
+        {
+          "id": "adobe",
+          "title": "Adobe Creative Cloud",
+          "searchTerms": [
+            "Photoshop",
+            "Premiere",
+            "CC"
+          ]
+        },
+        {
+          "id": "figma",
+          "title": "Figma",
+          "searchTerms": [
+            "design",
+            "UI"
+          ]
+        },
+        {
+          "id": "notion",
+          "title": "Notion",
+          "searchTerms": [
+            "notes",
+            "workspace"
+          ]
+        },
+        {
+          "id": "obsidian",
+          "title": "Obsidian Sync",
+          "searchTerms": [
+            "notes",
+            "markdown"
+          ]
+        },
+        {
+          "id": "raycast",
+          "title": "Raycast Pro",
+          "searchTerms": [
+            "launcher",
+            "Mac"
+          ]
+        },
+        {
+          "id": "linear",
+          "title": "Linear",
+          "searchTerms": [
+            "issues",
+            "project"
+          ]
+        },
+        {
+          "id": "1password",
+          "title": "1Password",
+          "searchTerms": [
+            "password"
+          ]
+        },
+        {
+          "id": "bitwarden",
+          "title": "Bitwarden",
+          "searchTerms": [
+            "password"
+          ]
+        },
+        {
+          "id": "zoom",
+          "title": "Zoom",
+          "searchTerms": [
+            "meeting",
+            "video"
+          ]
+        },
+        {
+          "id": "slack",
+          "title": "Slack",
+          "searchTerms": [
+            "chat",
+            "team"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider.group.dev_network",
+      "options": [
+        {
+          "id": "github",
+          "title": "GitHub Pro",
+          "searchTerms": [
+            "git",
+            "code"
+          ]
+        },
+        {
+          "id": "gitlab",
+          "title": "GitLab",
+          "searchTerms": [
+            "git",
+            "code"
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "title": "Cloudflare",
+          "searchTerms": [
+            "DNS",
+            "Workers",
+            "CDN"
+          ]
+        },
+        {
+          "id": "vercel",
+          "title": "Vercel",
+          "searchTerms": [
+            "hosting",
+            "deploy"
+          ]
+        },
+        {
+          "id": "tailscale",
+          "title": "Tailscale",
+          "searchTerms": [
+            "VPN",
+            "mesh"
+          ]
+        },
+        {
+          "id": "aws",
+          "title": "AWS",
+          "searchTerms": [
+            "Amazon",
+            "cloud"
+          ]
+        },
+        {
+          "id": "docker",
+          "title": "Docker",
+          "searchTerms": [
+            "containers"
+          ]
+        },
+        {
+          "id": "steam",
+          "title": "Steam",
+          "searchTerms": [
+            "gaming"
+          ]
+        },
+        {
+          "id": "playstation",
+          "title": "PlayStation Plus",
+          "searchTerms": [
+            "PSN",
+            "Sony",
+            "gaming"
+          ]
+        },
+        {
+          "id": "xbox",
+          "title": "Xbox Game Pass",
+          "searchTerms": [
+            "Microsoft",
+            "gaming"
+          ]
+        },
+        {
+          "id": "nintendo",
+          "title": "Nintendo Switch Online",
+          "searchTerms": [
+            "NSO",
+            "gaming"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1316 @@
+{
+  "hostToBrand": {
+    "gmail.com": "gmail",
+    "googlemail.com": "gmail",
+    "mail.google.com": "gmail",
+    "outlook.com": "outlook",
+    "outlook.live.com": "outlook",
+    "live.com": "outlook",
+    "hotmail.com": "hotmail",
+    "msn.com": "hotmail",
+    "icloud.com": "icloud",
+    "me.com": "icloud",
+    "mac.com": "icloud",
+    "yahoo.com": "yahoo",
+    "ymail.com": "yahoo",
+    "mail.yahoo.com": "yahoo",
+    "proton.me": "proton",
+    "protonmail.com": "proton",
+    "pm.me": "proton",
+    "fastmail.com": "fastmail",
+    "fastmail.fm": "fastmail",
+    "tuta.com": "tuta",
+    "tuta.io": "tuta",
+    "tutanota.com": "tuta",
+    "hey.com": "hey",
+    "aol.com": "aol",
+    "gmx.com": "gmx",
+    "gmx.de": "gmx",
+    "gmx.net": "gmx",
+    "yandex.ru": "yandex",
+    "yandex.com": "yandex",
+    "mail.ru": "mailru",
+    "mail.qq.com": "qqmail",
+    "qq.com": "qq",
+    "foxmail.com": "foxmail",
+    "exmail.qq.com": "tencent-exmail",
+    "163.com": "163",
+    "mail.163.com": "163",
+    "126.com": "126",
+    "mail.126.com": "126",
+    "yeah.net": "yeah",
+    "sina.com": "sina",
+    "sina.cn": "sina",
+    "mail.sina.com.cn": "sina",
+    "aliyun.com": "aliyun",
+    "alimail.com": "aliyun",
+    "workspace.google.com": "google-workspace",
+    "office.com": "exchange",
+    "office365.com": "exchange",
+    "microsoft365.com": "exchange",
+    "zoho.com": "zoho",
+    "zohomail.com": "zoho",
+    "wechat.com": "wechat",
+    "weixin.qq.com": "wechat",
+    "instagram.com": "instagram",
+    "facebook.com": "facebook",
+    "fb.com": "facebook",
+    "threads.net": "threads",
+    "threads.com": "threads",
+    "x.com": "x",
+    "twitter.com": "x",
+    "tiktok.com": "tiktok",
+    "douyin.com": "douyin",
+    "xiaohongshu.com": "rednote",
+    "xhslink.com": "rednote",
+    "weibo.com": "weibo",
+    "weibo.cn": "weibo",
+    "bilibili.com": "bilibili",
+    "b23.tv": "bilibili",
+    "youtube.com": "youtube",
+    "youtu.be": "youtube",
+    "whatsapp.com": "whatsapp",
+    "telegram.org": "telegram",
+    "t.me": "telegram",
+    "line.me": "line",
+    "signal.org": "signal",
+    "discord.com": "discord",
+    "discord.gg": "discord",
+    "messenger.com": "messenger",
+    "snapchat.com": "snapchat",
+    "reddit.com": "reddit",
+    "linkedin.com": "linkedin",
+    "bsky.app": "bluesky",
+    "bsky.social": "bluesky",
+    "mastodon.social": "mastodon",
+    "pinterest.com": "pinterest",
+    "tumblr.com": "tumblr",
+    "twitch.tv": "twitch",
+    "zhihu.com": "zhihu",
+    "douban.com": "douban",
+    "kakaocorp.com": "kakao",
+    "kakao.com": "kakao",
+    "vk.com": "vk",
+    "viber.com": "viber",
+    "kuaishou.com": "kuaishou",
+    "slack.com": "slack",
+    "element.io": "matrix",
+    "matrix.org": "matrix",
+    "chatgpt.com": "chatgpt",
+    "chat.openai.com": "chatgpt",
+    "platform.openai.com": "openai-api",
+    "openai.com": "chatgpt",
+    "claude.ai": "claude",
+    "console.anthropic.com": "anthropic-api",
+    "anthropic.com": "anthropic-api",
+    "gemini.google.com": "gemini",
+    "aistudio.google.com": "google-ai-studio",
+    "copilot.microsoft.com": "copilot",
+    "deepseek.com": "deepseek",
+    "chat.deepseek.com": "deepseek",
+    "grok.com": "grok",
+    "x.ai": "grok",
+    "perplexity.ai": "perplexity",
+    "qwen.ai": "qwen",
+    "tongyi.aliyun.com": "qwen",
+    "qianwen.aliyun.com": "qwen",
+    "kimi.moonshot.cn": "kimi",
+    "kimi.com": "kimi",
+    "moonshot.cn": "kimi",
+    "doubao.com": "doubao",
+    "yuanbao.tencent.com": "yuanbao",
+    "yiyan.baidu.com": "ernie",
+    "chatglm.cn": "zhipu",
+    "bigmodel.cn": "zhipu",
+    "z.ai": "zhipu",
+    "chat.mistral.ai": "lechat",
+    "mistral.ai": "lechat",
+    "poe.com": "poe",
+    "meta.ai": "meta-ai",
+    "character.ai": "character-ai",
+    "cursor.com": "cursor",
+    "cursor.sh": "cursor",
+    "windsurf.com": "windsurf",
+    "codeium.com": "windsurf",
+    "kiro.dev": "kiro",
+    "replit.com": "replit",
+    "lovable.dev": "lovable",
+    "v0.dev": "v0",
+    "v0.app": "v0",
+    "bolt.new": "bolt",
+    "trae.ai": "trae",
+    "trae.cn": "trae",
+    "midjourney.com": "midjourney",
+    "firefly.adobe.com": "adobe-firefly",
+    "ideogram.ai": "ideogram",
+    "leonardo.ai": "leonardo",
+    "stability.ai": "stability",
+    "blackforestlabs.ai": "flux",
+    "bfl.ai": "flux",
+    "recraft.ai": "recraft",
+    "comfy.org": "comfyui",
+    "canva.com": "canva",
+    "remove.bg": "removebg",
+    "runwayml.com": "runway",
+    "sora.com": "sora",
+    "sora.chatgpt.com": "sora",
+    "klingai.com": "kling",
+    "pika.art": "pika",
+    "lumalabs.ai": "luma",
+    "jimeng.jianying.com": "seedance",
+    "dreamina.capcut.com": "seedance",
+    "hailuoai.com": "hailuo",
+    "hailuoai.video": "hailuo",
+    "minimaxi.com": "hailuo",
+    "heygen.com": "heygen",
+    "synthesia.io": "synthesia",
+    "pippit.capcut.com": "pippit",
+    "suno.com": "suno",
+    "suno.ai": "suno",
+    "udio.com": "udio",
+    "elevenlabs.io": "elevenlabs",
+    "descript.com": "descript",
+    "podcast.adobe.com": "adobe-podcast",
+    "fish.audio": "fish-audio",
+    "murf.ai": "murf",
+    "lalal.ai": "lalal",
+    "notebooklm.google.com": "notebooklm",
+    "grammarly.com": "grammarly",
+    "deepl.com": "deepl",
+    "gamma.app": "gamma",
+    "otter.ai": "otter",
+    "fireflies.ai": "fireflies",
+    "elicit.com": "elicit",
+    "consensus.app": "consensus",
+    "zapier.com": "zapier",
+    "n8n.io": "n8n",
+    "azure.microsoft.com": "azure",
+    "portal.azure.com": "azure",
+    "openrouter.ai": "openrouter",
+    "huggingface.co": "hugging-face",
+    "replicate.com": "replicate",
+    "fal.ai": "fal",
+    "groq.com": "groq",
+    "ollama.com": "ollama",
+    "lmstudio.ai": "lm-studio",
+    "dify.ai": "dify",
+    "smith.langchain.com": "langsmith",
+    "openwebui.com": "open-webui",
+    "github.com": "github",
+    "apple.com": "apple",
+    "appleid.apple.com": "apple",
+    "google.com": "google",
+    "accounts.google.com": "google",
+    "microsoft.com": "microsoft",
+    "login.microsoftonline.com": "microsoft",
+    "amazon.com": "amazon",
+    "amazon.co.jp": "amazon",
+    "amazon.co.uk": "amazon",
+    "aws.amazon.com": "aws",
+    "console.aws.amazon.com": "aws",
+    "netflix.com": "netflix",
+    "spotify.com": "spotify",
+    "steampowered.com": "steam",
+    "store.steampowered.com": "steam",
+    "steamcommunity.com": "steam",
+    "figma.com": "figma",
+    "notion.so": "notion",
+    "notion.site": "notion",
+    "linear.app": "linear",
+    "vercel.com": "vercel",
+    "cloudflare.com": "cloudflare",
+    "stripe.com": "stripe",
+    "paypal.com": "paypal",
+    "adobe.com": "adobe",
+    "dropbox.com": "dropbox",
+    "1password.com": "1password",
+    "bitwarden.com": "bitwarden",
+    "airbnb.com": "airbnb",
+    "uber.com": "uber",
+    "ebay.com": "ebay",
+    "aliexpress.com": "aliexpress",
+    "taobao.com": "taobao",
+    "tmall.com": "taobao",
+    "alipay.com": "alipay",
+    "jd.com": "jd",
+    "nintendo.com": "nintendo",
+    "accounts.nintendo.com": "nintendo",
+    "playstation.com": "playstation",
+    "sonyentertainmentnetwork.com": "playstation",
+    "xbox.com": "xbox",
+    "epicgames.com": "epic",
+    "zoom.us": "zoom",
+    "trello.com": "trello",
+    "atlassian.com": "jira",
+    "gitlab.com": "gitlab",
+    "bitbucket.org": "bitbucket",
+    "docker.com": "docker",
+    "hub.docker.com": "docker",
+    "npmjs.com": "npm",
+    "tailscale.com": "tailscale",
+    "raycast.com": "raycast",
+    "obsidian.md": "obsidian",
+    "arc.net": "arc",
+    "brave.com": "brave",
+    "mozilla.org": "firefox",
+    "firefox.com": "firefox",
+    "shopify.com": "shopify",
+    "medium.com": "medium",
+    "substack.com": "substack",
+    "patreon.com": "patreon",
+    "coinbase.com": "coinbase",
+    "binance.com": "binance",
+    "wise.com": "wise",
+    "revolut.com": "revolut",
+    "chase.com": "chase",
+    "bankofamerica.com": "bankofamerica",
+    "disneyplus.com": "disney",
+    "shopee.tw": "shopee",
+    "shopee.com": "shopee",
+    "shopee.sg": "shopee"
+  },
+  "keywordPatterns": [
+    [
+      "github copilot",
+      "github-copilot"
+    ],
+    [
+      "claude code",
+      "claude-code"
+    ],
+    [
+      "google ai studio",
+      "google-ai-studio"
+    ],
+    [
+      "google workspace",
+      "google-workspace"
+    ],
+    [
+      "microsoft 365",
+      "exchange"
+    ],
+    [
+      "office 365",
+      "exchange"
+    ],
+    [
+      "hugging face",
+      "hugging-face"
+    ],
+    [
+      "open webui",
+      "open-webui"
+    ],
+    [
+      "lm studio",
+      "lm-studio"
+    ],
+    [
+      "fish audio",
+      "fish-audio"
+    ],
+    [
+      "adobe firefly",
+      "adobe-firefly"
+    ],
+    [
+      "adobe podcast",
+      "adobe-podcast"
+    ],
+    [
+      "notebooklm",
+      "notebooklm"
+    ],
+    [
+      "notion ai",
+      "notion-ai"
+    ],
+    [
+      "meta ai",
+      "meta-ai"
+    ],
+    [
+      "character.ai",
+      "character-ai"
+    ],
+    [
+      "gemini cli",
+      "gemini-cli"
+    ],
+    [
+      "tencent exmail",
+      "tencent-exmail"
+    ],
+    [
+      "騰訊企業郵箱",
+      "tencent-exmail"
+    ],
+    [
+      "腾讯企业邮箱",
+      "tencent-exmail"
+    ],
+    [
+      "qq 郵箱",
+      "qqmail"
+    ],
+    [
+      "qq邮箱",
+      "qqmail"
+    ],
+    [
+      "qq郵箱",
+      "qqmail"
+    ],
+    [
+      "foxmail",
+      "foxmail"
+    ],
+    [
+      "chatgpt",
+      "chatgpt"
+    ],
+    [
+      "openai",
+      "chatgpt"
+    ],
+    [
+      "anthropic",
+      "anthropic-api"
+    ],
+    [
+      "claude",
+      "claude"
+    ],
+    [
+      "gemini",
+      "gemini"
+    ],
+    [
+      "deepseek",
+      "deepseek"
+    ],
+    [
+      "深度求索",
+      "deepseek"
+    ],
+    [
+      "perplexity",
+      "perplexity"
+    ],
+    [
+      "copilot",
+      "copilot"
+    ],
+    [
+      "grok",
+      "grok"
+    ],
+    [
+      "通義千問",
+      "qwen"
+    ],
+    [
+      "通义千问",
+      "qwen"
+    ],
+    [
+      "qwen",
+      "qwen"
+    ],
+    [
+      "kimi",
+      "kimi"
+    ],
+    [
+      "豆包",
+      "doubao"
+    ],
+    [
+      "doubao",
+      "doubao"
+    ],
+    [
+      "元寶",
+      "yuanbao"
+    ],
+    [
+      "元宝",
+      "yuanbao"
+    ],
+    [
+      "yuanbao",
+      "yuanbao"
+    ],
+    [
+      "文心一言",
+      "ernie"
+    ],
+    [
+      "ernie",
+      "ernie"
+    ],
+    [
+      "智譜",
+      "zhipu"
+    ],
+    [
+      "智谱",
+      "zhipu"
+    ],
+    [
+      "zhipu",
+      "zhipu"
+    ],
+    [
+      "mistral",
+      "lechat"
+    ],
+    [
+      "le chat",
+      "lechat"
+    ],
+    [
+      "cursor",
+      "cursor"
+    ],
+    [
+      "windsurf",
+      "windsurf"
+    ],
+    [
+      "replit",
+      "replit"
+    ],
+    [
+      "lovable",
+      "lovable"
+    ],
+    [
+      "midjourney",
+      "midjourney"
+    ],
+    [
+      "ideogram",
+      "ideogram"
+    ],
+    [
+      "leonardo",
+      "leonardo"
+    ],
+    [
+      "stability",
+      "stability"
+    ],
+    [
+      "recraft",
+      "recraft"
+    ],
+    [
+      "comfyui",
+      "comfyui"
+    ],
+    [
+      "canva",
+      "canva"
+    ],
+    [
+      "remove.bg",
+      "removebg"
+    ],
+    [
+      "runway",
+      "runway"
+    ],
+    [
+      "sora",
+      "sora"
+    ],
+    [
+      "可靈",
+      "kling"
+    ],
+    [
+      "可灵",
+      "kling"
+    ],
+    [
+      "kling",
+      "kling"
+    ],
+    [
+      "luma",
+      "luma"
+    ],
+    [
+      "seedance",
+      "seedance"
+    ],
+    [
+      "即夢",
+      "seedance"
+    ],
+    [
+      "即梦",
+      "seedance"
+    ],
+    [
+      "dreamina",
+      "seedance"
+    ],
+    [
+      "海螺",
+      "hailuo"
+    ],
+    [
+      "hailuo",
+      "hailuo"
+    ],
+    [
+      "minimax",
+      "hailuo"
+    ],
+    [
+      "heygen",
+      "heygen"
+    ],
+    [
+      "synthesia",
+      "synthesia"
+    ],
+    [
+      "pippit",
+      "pippit"
+    ],
+    [
+      "suno",
+      "suno"
+    ],
+    [
+      "udio",
+      "udio"
+    ],
+    [
+      "elevenlabs",
+      "elevenlabs"
+    ],
+    [
+      "descript",
+      "descript"
+    ],
+    [
+      "whisper",
+      "whisper"
+    ],
+    [
+      "murf",
+      "murf"
+    ],
+    [
+      "lalal",
+      "lalal"
+    ],
+    [
+      "grammarly",
+      "grammarly"
+    ],
+    [
+      "deepl",
+      "deepl"
+    ],
+    [
+      "gamma",
+      "gamma"
+    ],
+    [
+      "otter",
+      "otter"
+    ],
+    [
+      "fireflies",
+      "fireflies"
+    ],
+    [
+      "elicit",
+      "elicit"
+    ],
+    [
+      "consensus",
+      "consensus"
+    ],
+    [
+      "zapier",
+      "zapier"
+    ],
+    [
+      "openrouter",
+      "openrouter"
+    ],
+    [
+      "replicate",
+      "replicate"
+    ],
+    [
+      "groq",
+      "groq"
+    ],
+    [
+      "ollama",
+      "ollama"
+    ],
+    [
+      "dify",
+      "dify"
+    ],
+    [
+      "langsmith",
+      "langsmith"
+    ],
+    [
+      "azure",
+      "azure"
+    ],
+    [
+      "bedrock",
+      "bedrock"
+    ],
+    [
+      "gmail",
+      "gmail"
+    ],
+    [
+      "outlook",
+      "outlook"
+    ],
+    [
+      "hotmail",
+      "hotmail"
+    ],
+    [
+      "icloud",
+      "icloud"
+    ],
+    [
+      "yahoo",
+      "yahoo"
+    ],
+    [
+      "proton",
+      "proton"
+    ],
+    [
+      "fastmail",
+      "fastmail"
+    ],
+    [
+      "tuta",
+      "tuta"
+    ],
+    [
+      "yandex",
+      "yandex"
+    ],
+    [
+      "mail.ru",
+      "mailru"
+    ],
+    [
+      "網易 163",
+      "163"
+    ],
+    [
+      "网易 163",
+      "163"
+    ],
+    [
+      "163.com",
+      "163"
+    ],
+    [
+      "126.com",
+      "126"
+    ],
+    [
+      "yeah.net",
+      "yeah"
+    ],
+    [
+      "新浪",
+      "sina"
+    ],
+    [
+      "阿里郵箱",
+      "aliyun"
+    ],
+    [
+      "阿里邮箱",
+      "aliyun"
+    ],
+    [
+      "aliyun",
+      "aliyun"
+    ],
+    [
+      "zoho",
+      "zoho"
+    ],
+    [
+      "wechat",
+      "wechat"
+    ],
+    [
+      "微信",
+      "wechat"
+    ],
+    [
+      "instagram",
+      "instagram"
+    ],
+    [
+      "facebook",
+      "facebook"
+    ],
+    [
+      "threads",
+      "threads"
+    ],
+    [
+      "twitter",
+      "x"
+    ],
+    [
+      "推特",
+      "x"
+    ],
+    [
+      "tiktok",
+      "tiktok"
+    ],
+    [
+      "抖音",
+      "douyin"
+    ],
+    [
+      "douyin",
+      "douyin"
+    ],
+    [
+      "小紅書",
+      "rednote"
+    ],
+    [
+      "小红书",
+      "rednote"
+    ],
+    [
+      "rednote",
+      "rednote"
+    ],
+    [
+      "xiaohongshu",
+      "rednote"
+    ],
+    [
+      "微博",
+      "weibo"
+    ],
+    [
+      "weibo",
+      "weibo"
+    ],
+    [
+      "bilibili",
+      "bilibili"
+    ],
+    [
+      "嗶哩嗶哩",
+      "bilibili"
+    ],
+    [
+      "哔哩哔哩",
+      "bilibili"
+    ],
+    [
+      "b站",
+      "bilibili"
+    ],
+    [
+      "youtube",
+      "youtube"
+    ],
+    [
+      "whatsapp",
+      "whatsapp"
+    ],
+    [
+      "telegram",
+      "telegram"
+    ],
+    [
+      "signal",
+      "signal"
+    ],
+    [
+      "discord",
+      "discord"
+    ],
+    [
+      "messenger",
+      "messenger"
+    ],
+    [
+      "snapchat",
+      "snapchat"
+    ],
+    [
+      "reddit",
+      "reddit"
+    ],
+    [
+      "linkedin",
+      "linkedin"
+    ],
+    [
+      "領英",
+      "linkedin"
+    ],
+    [
+      "领英",
+      "linkedin"
+    ],
+    [
+      "bluesky",
+      "bluesky"
+    ],
+    [
+      "mastodon",
+      "mastodon"
+    ],
+    [
+      "pinterest",
+      "pinterest"
+    ],
+    [
+      "tumblr",
+      "tumblr"
+    ],
+    [
+      "twitch",
+      "twitch"
+    ],
+    [
+      "知乎",
+      "zhihu"
+    ],
+    [
+      "zhihu",
+      "zhihu"
+    ],
+    [
+      "豆瓣",
+      "douban"
+    ],
+    [
+      "douban",
+      "douban"
+    ],
+    [
+      "kakao",
+      "kakao"
+    ],
+    [
+      "viber",
+      "viber"
+    ],
+    [
+      "快手",
+      "kuaishou"
+    ],
+    [
+      "kuaishou",
+      "kuaishou"
+    ],
+    [
+      "slack",
+      "slack"
+    ],
+    [
+      "matrix",
+      "matrix"
+    ],
+    [
+      "element",
+      "matrix"
+    ],
+    [
+      "github",
+      "github"
+    ],
+    [
+      "apple",
+      "apple"
+    ],
+    [
+      "google",
+      "google"
+    ],
+    [
+      "microsoft",
+      "microsoft"
+    ],
+    [
+      "amazon",
+      "amazon"
+    ],
+    [
+      "netflix",
+      "netflix"
+    ],
+    [
+      "spotify",
+      "spotify"
+    ],
+    [
+      "steam",
+      "steam"
+    ],
+    [
+      "figma",
+      "figma"
+    ],
+    [
+      "notion",
+      "notion"
+    ],
+    [
+      "linear",
+      "linear"
+    ],
+    [
+      "vercel",
+      "vercel"
+    ],
+    [
+      "cloudflare",
+      "cloudflare"
+    ],
+    [
+      "stripe",
+      "stripe"
+    ],
+    [
+      "paypal",
+      "paypal"
+    ],
+    [
+      "adobe",
+      "adobe"
+    ],
+    [
+      "dropbox",
+      "dropbox"
+    ],
+    [
+      "1password",
+      "1password"
+    ],
+    [
+      "bitwarden",
+      "bitwarden"
+    ],
+    [
+      "airbnb",
+      "airbnb"
+    ],
+    [
+      "uber",
+      "uber"
+    ],
+    [
+      "ebay",
+      "ebay"
+    ],
+    [
+      "aliexpress",
+      "aliexpress"
+    ],
+    [
+      "淘寶",
+      "taobao"
+    ],
+    [
+      "淘宝",
+      "taobao"
+    ],
+    [
+      "taobao",
+      "taobao"
+    ],
+    [
+      "天貓",
+      "taobao"
+    ],
+    [
+      "天猫",
+      "taobao"
+    ],
+    [
+      "支付寶",
+      "alipay"
+    ],
+    [
+      "支付宝",
+      "alipay"
+    ],
+    [
+      "alipay",
+      "alipay"
+    ],
+    [
+      "京東",
+      "jd"
+    ],
+    [
+      "京东",
+      "jd"
+    ],
+    [
+      "nintendo",
+      "nintendo"
+    ],
+    [
+      "任天堂",
+      "nintendo"
+    ],
+    [
+      "playstation",
+      "playstation"
+    ],
+    [
+      "xbox",
+      "xbox"
+    ],
+    [
+      "epic games",
+      "epic"
+    ],
+    [
+      "zoom",
+      "zoom"
+    ],
+    [
+      "trello",
+      "trello"
+    ],
+    [
+      "jira",
+      "jira"
+    ],
+    [
+      "confluence",
+      "confluence"
+    ],
+    [
+      "gitlab",
+      "gitlab"
+    ],
+    [
+      "bitbucket",
+      "bitbucket"
+    ],
+    [
+      "docker",
+      "docker"
+    ],
+    [
+      "tailscale",
+      "tailscale"
+    ],
+    [
+      "raycast",
+      "raycast"
+    ],
+    [
+      "obsidian",
+      "obsidian"
+    ],
+    [
+      "brave",
+      "brave"
+    ],
+    [
+      "firefox",
+      "firefox"
+    ],
+    [
+      "shopify",
+      "shopify"
+    ],
+    [
+      "medium",
+      "medium"
+    ],
+    [
+      "substack",
+      "substack"
+    ],
+    [
+      "patreon",
+      "patreon"
+    ],
+    [
+      "coinbase",
+      "coinbase"
+    ],
+    [
+      "binance",
+      "binance"
+    ],
+    [
+      "幣安",
+      "binance"
+    ],
+    [
+      "币安",
+      "binance"
+    ],
+    [
+      "wise",
+      "wise"
+    ],
+    [
+      "revolut",
+      "revolut"
+    ],
+    [
+      "chase",
+      "chase"
+    ],
+    [
+      "bank of america",
+      "bankofamerica"
+    ],
+    [
+      "disney",
+      "disney"
+    ],
+    [
+      "蝦皮",
+      "shopee"
+    ],
+    [
+      "虾皮",
+      "shopee"
+    ],
+    [
+      "shopee",
+      "shopee"
+    ]
+  ],
+  "exactTokenPatterns": [
+    [
+      "x",
+      "x"
+    ],
+    [
+      "qq",
+      "qq"
+    ],
+    [
+      "vk",
+      "vk"
+    ],
+    [
+      "v0",
+      "v0"
+    ],
+    [
+      "aws",
+      "aws"
+    ],
+    [
+      "npm",
+      "npm"
+    ],
+    [
+      "n8n",
+      "n8n"
+    ],
+    [
+      "fal",
+      "fal"
+    ],
+    [
+      "poe",
+      "poe"
+    ],
+    [
+      "line",
+      "line"
+    ],
+    [
+      "bolt",
+      "bolt"
+    ],
+    [
+      "kiro",
+      "kiro"
+    ],
+    [
+      "trae",
+      "trae"
+    ],
+    [
+      "pika",
+      "pika"
+    ],
+    [
+      "flux",
+      "flux"
+    ],
+    [
+      "veo",
+      "veo"
+    ],
+    [
+      "hey",
+      "hey"
+    ],
+    [
+      "aol",
+      "aol"
+    ],
+    [
+      "gmx",
+      "gmx"
+    ],
+    [
+      "arc",
+      "arc"
+    ],
+    [
+      "jd",
+      "jd"
+    ],
+    [
+      "163",
+      "163"
+    ],
+    [
+      "126",
+      "126"
+    ],
+    [
+      "ig",
+      "instagram"
+    ],
+    [
+      "fb",
+      "facebook"
+    ],
+    [
+      "psn",
+      "playstation"
+    ]
+  ]
+}
