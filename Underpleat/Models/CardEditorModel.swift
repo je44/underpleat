@@ -39,7 +39,8 @@ final class CardEditorModel {
     @ObservationIgnored var onBeforeSave: (() -> Void)?
 
     init(card: Card, isNew: Bool, allCards: [Card] = []) {
-        let normalized = Self.normalized(card)
+        let palette = Card.tagColorPalette(from: allCards)
+        let normalized = Self.normalized(card, tagPalette: palette)
         draft = normalized
         baseline = normalized
         self.isNew = isNew
@@ -232,18 +233,43 @@ final class CardEditorModel {
             let name = tag.trimmingCharacters(in: .whitespacesAndNewlines)
             if !name.isEmpty, !unique.contains(name) { unique.append(name) }
         }
-        guard (draft.tags ?? []) != unique else { return }
-        draft.tags = unique
+        let nextTags: [String]? = unique.isEmpty ? nil : unique
+        let activeSet = Set(unique)
+        let prunedColors = (draft.tagColors ?? [:]).filter { activeSet.contains($0.key) }
+        let nextColors: [String: TagColor]? = prunedColors.isEmpty ? nil : prunedColors
+        guard draft.tags != nextTags || draft.tagColors != nextColors else { return }
+        draft.tags = nextTags
+        draft.tagColors = nextColors
         onChange?()
     }
 
-    func addTag(_ raw: String) {
+    func addTag(_ raw: String, color: TagColor? = nil, existingPalette: [String: TagColor] = [:]) {
+        guard !isInvalidated else { return }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "#"))
         guard !trimmed.isEmpty else { return }
         var list = draft.tags ?? []
-        guard !list.contains(trimmed) else { return }
+        let resolvedColor = color ?? draft.tagColors?[trimmed] ?? existingPalette[trimmed] ?? .defaultColor
+        if list.contains(trimmed) {
+            if draft.tagColors?[trimmed] != resolvedColor {
+                setTagColor(resolvedColor, for: trimmed)
+            }
+            return
+        }
         list.append(trimmed)
-        setTags(list)
+        var colors = draft.tagColors ?? [:]
+        colors[trimmed] = resolvedColor
+        draft.tags = list
+        draft.tagColors = colors
+        onChange?()
+    }
+
+    func setTagColor(_ color: TagColor, for tag: String) {
+        guard !isInvalidated, draft.tags?.contains(tag) == true else { return }
+        guard draft.tagColors?[tag] != color else { return }
+        var colors = draft.tagColors ?? [:]
+        colors[tag] = color
+        draft.tagColors = colors
+        onChange?()
     }
 
     func removeTag(_ tag: String) {
@@ -434,6 +460,7 @@ final class CardEditorModel {
         saved.sections = cleanedSections
         saved.fields = cleanedSections.flatMap(\.fields)
         saved.note = ""
+        saved.normalizeTagsAndColors()
         return saved
     }
 
@@ -524,8 +551,9 @@ final class CardEditorModel {
     }
 
     /// Splits a card's fields cleanly into section 0 (category core fields) + sections 1... (optional supplementary).
-    private static func normalized(_ card: Card) -> Card {
+    private static func normalized(_ card: Card, tagPalette: [String: TagColor] = [:]) -> Card {
         var card = card
+        card.normalizeTagsAndColors(inheriting: tagPalette)
         let category = card.itemCategory
         card.template = category
 

@@ -36,6 +36,13 @@ struct SampleCards: Decodable {
             card.bankCardType = sample.bankCardType
             card.linkedIdentityIDs = (sample.links ?? []).map(id)
             card.tags = sample.tags?.map(\.localized)
+            if let tags = card.tags, let colors = sample.tagColors, !colors.isEmpty {
+                var mapped: [String: TagColor] = [:]
+                for (tag, color) in zip(tags, colors) {
+                    mapped[tag] = color
+                }
+                card.tagColors = mapped.isEmpty ? nil : mapped
+            }
             card.sections = sample.sections.map { section in
                 let title = section.title?.localized ?? card.itemCategory.primarySectionTitle
                 let fields = section.fields.map { field in
@@ -66,6 +73,7 @@ private struct SampleCard: Decodable {
     let bankCardType: BankCardType?
     let links: [Int]?
     let tags: [SampleText]?
+    let tagColors: [TagColor]?
     let sections: [SampleSection]
 }
 

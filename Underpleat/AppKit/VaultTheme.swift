@@ -165,6 +165,192 @@ extension CardCategory {
     }
 }
 
+extension TagColor {
+    /// Adaptive macOS Finder native tag colors backed by AppKit system semantic colors.
+    var nsColor: NSColor {
+        switch self {
+        case .red: .systemRed
+        case .orange: .systemOrange
+        case .yellow: .systemYellow
+        case .green: .systemGreen
+        case .blue: .systemBlue
+        case .purple: .systemPurple
+        case .gray: .systemGray
+        }
+    }
+
+    var color: Color { Color(nsColor: nsColor) }
+
+    static func dotStrokeNSColor(isDark: Bool) -> NSColor {
+        isDark ? NSColor.white.withAlphaComponent(0.22) : NSColor.black.withAlphaComponent(0.14)
+    }
+
+    static let dotStrokeColor = Color(nsColor: dynColor(
+        light: NSColor.black.withAlphaComponent(0.14),
+        dark: NSColor.white.withAlphaComponent(0.22)
+    ))
+}
+
+/// Crisp macOS Finder-style single tag color circle for AppKit sidebar, popover, and list header.
+final class TagColorDotView: NSView {
+    private var tagColor: TagColor
+    private let diameter: CGFloat
+
+    init(color: TagColor, diameter: CGFloat = 10) {
+        self.tagColor = color
+        self.diameter = diameter
+        super.init(frame: NSRect(x: 0, y: 0, width: diameter, height: diameter))
+        translatesAutoresizingMaskIntoConstraints = false
+        wantsLayer = true
+        layer?.cornerRadius = diameter / 2
+        layer?.borderWidth = 0.65
+        setContentHuggingPriority(.required, for: .horizontal)
+        setContentCompressionResistancePriority(.required, for: .horizontal)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    override var intrinsicContentSize: NSSize {
+        NSSize(width: diameter, height: diameter)
+    }
+
+    override var wantsUpdateLayer: Bool { true }
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    func setColor(_ color: TagColor) {
+        guard tagColor != color else { return }
+        tagColor = color
+        needsDisplay = true
+    }
+
+    override func updateLayer() {
+        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = tagColor.nsColor.cgColor
+            layer?.borderColor = TagColor.dotStrokeNSColor(isDark: isDark).cgColor
+        }
+    }
+}
+
+/// Finder-style overlapping tag color dots (1-3 circles) for card list rows and collapsed sidebar rail.
+final class TagColorDotsClusterView: NSView {
+    private var colors: [TagColor] = []
+    private var ringColor: NSColor?
+    private var selectedProgress: CGFloat = 0
+    private let dotDiameter: CGFloat
+    private let step: CGFloat
+    private let ringWidth: CGFloat
+
+    init(dotDiameter: CGFloat = 8, step: CGFloat = 5.5, ringWidth: CGFloat = 1.25) {
+        self.dotDiameter = dotDiameter
+        self.step = step
+        self.ringWidth = ringWidth
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+        setContentHuggingPriority(.required, for: .horizontal)
+        setContentCompressionResistancePriority(.required, for: .horizontal)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    override var isFlipped: Bool { true }
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    override var intrinsicContentSize: NSSize {
+        guard !colors.isEmpty else { return NSSize(width: 0, height: dotDiameter + ringWidth * 2) }
+        let width = dotDiameter + CGFloat(colors.count - 1) * step + ringWidth * 2
+        return NSSize(width: ceil(width), height: ceil(dotDiameter + ringWidth * 2))
+    }
+
+    func configure(colors: [TagColor]) {
+        guard self.colors != colors else { return }
+        let countChanged = self.colors.count != colors.count
+        self.colors = colors
+        isHidden = colors.isEmpty
+        if countChanged {
+            invalidateIntrinsicContentSize()
+        }
+        needsDisplay = true
+    }
+
+    func updateAppearance(ringColor: NSColor?, selectedProgress: CGFloat = 0) {
+        self.ringColor = ringColor
+        self.selectedProgress = selectedProgress
+        needsDisplay = true
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard !colors.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
+        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            let totalWidth = dotDiameter + CGFloat(colors.count - 1) * step
+            let originX = (bounds.width - totalWidth) * 0.5
+            let originY = (bounds.height - dotDiameter) * 0.5
+            let t = min(1, max(0, selectedProgress))
+            let strokeAlpha: CGFloat = (1 - t * 0.65)
+            let innerStroke = TagColor.dotStrokeNSColor(isDark: isDark)
+                .withAlphaComponent((isDark ? 0.22 : 0.14) * strokeAlpha)
+
+            for (index, tagColor) in colors.enumerated() {
+                let dotRect = NSRect(
+                    x: originX + CGFloat(index) * step,
+                    y: originY,
+                    width: dotDiameter,
+                    height: dotDiameter
+                )
+
+                if t > 0.001 {
+                    let haloRect = dotRect.insetBy(dx: -ringWidth * 0.72, dy: -ringWidth * 0.72)
+                    let baseRing = (ringColor ?? .clear).usingColorSpace(.sRGB) ?? NSColor.clear
+                    let whiteRing = NSColor.white.withAlphaComponent(0.92).usingColorSpace(.sRGB)!
+                    let blendedHalo = NSColor(
+                        srgbRed: baseRing.redComponent * (1 - t) + whiteRing.redComponent * t,
+                        green: baseRing.greenComponent * (1 - t) + whiteRing.greenComponent * t,
+                        blue: baseRing.blueComponent * (1 - t) + whiteRing.blueComponent * t,
+                        alpha: baseRing.alphaComponent * (1 - t) + whiteRing.alphaComponent * t
+                    )
+                    ctx.setFillColor(blendedHalo.cgColor)
+                    ctx.fillEllipse(in: haloRect)
+                } else if let ringColor, colors.count > 1 {
+                    let cutoutRect = dotRect.insetBy(dx: -ringWidth, dy: -ringWidth)
+                    ctx.setFillColor(ringColor.cgColor)
+                    ctx.fillEllipse(in: cutoutRect)
+                }
+
+                ctx.setFillColor(tagColor.nsColor.cgColor)
+                ctx.fillEllipse(in: dotRect)
+
+                if strokeAlpha > 0.01 {
+                    ctx.setStrokeColor(innerStroke.cgColor)
+                    ctx.setLineWidth(0.65)
+                    ctx.strokeEllipse(in: dotRect.insetBy(dx: 0.35, dy: 0.35))
+                }
+            }
+        }
+    }
+}
+
+/// Crisp macOS Finder-style color tag dot for SwiftUI detail pills and editor pickers.
+struct TagColorDot: View {
+    let tagColor: TagColor
+    var size: CGFloat = 8.5
+
+    var body: some View {
+        Circle()
+            .fill(tagColor.color)
+            .overlay(
+                Circle()
+                    .strokeBorder(TagColor.dotStrokeColor, lineWidth: 0.65)
+            )
+            .frame(width: size, height: size)
+    }
+}
+
 /// Lightweight 0.5pt hairline divider view
 final class HairlineView: NSView {
     private let color: NSColor

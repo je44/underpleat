@@ -160,6 +160,31 @@ struct WorkspaceRightPaneView: View {
     }
 }
 
+private struct DetailTagPillButton: View {
+    let tag: String
+    let color: TagColor
+    let onSelect: () -> Void
+
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: onSelect) {
+            HStack(spacing: 5.5) {
+                TagColorDot(tagColor: color, size: 8)
+                Text(tag)
+            }
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(isHovered ? VaultColor.swInk : VaultColor.swInkSecondary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .background(isHovered ? VaultColor.swHover : VaultColor.swPillBg, in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovered = $0 }
+    }
+}
+
 // MARK: - Detail View
 
 struct CardDetailView: View {
@@ -272,24 +297,17 @@ struct CardDetailView: View {
                     )
                 }
 
-                // Compact Horizontal Tag Pills
-                if let tags = card.tags, !tags.isEmpty {
+                // Compact Horizontal macOS Color Tag Pills
+                let activeTags = card.normalizedTags
+                if !activeTags.isEmpty {
+                    let tagPalette = Card.tagColorPalette(from: allCards)
                     FlowTagsLayout(spacing: 6) {
-                        ForEach(tags, id: \.self) { tag in
-                            Button {
-                                actions.onSelectTag(tag)
-                            } label: {
-                                HStack(spacing: 3) {
-                                    Text("#")
-                                    Text(tag)
-                                }
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(VaultColor.swInkSecondary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(VaultColor.swPillBg, in: Capsule())
-                            }
-                            .buttonStyle(.plain)
+                        ForEach(activeTags, id: \.self) { tag in
+                            DetailTagPillButton(
+                                tag: tag,
+                                color: card.tagColor(for: tag, fallback: tagPalette),
+                                onSelect: { actions.onSelectTag(tag) }
+                            )
                         }
                     }
                     .padding(.top, 2)

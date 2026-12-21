@@ -41,6 +41,7 @@ final class CardListViewController: NSViewController {
     private var privacy: VaultPrivacy = .masked
     private var searchQuery = ""
     private var lockMode: CardListLockMode = .unlocked
+    private var tagColorPalette: [String: TagColor] = [:]
     private var isModalLocked = false
     private var isEditing: Bool { lockMode.isLocked }
     private var isRowHoverLocked: Bool { isEditing || isModalLocked }
@@ -92,6 +93,8 @@ final class CardListViewController: NSViewController {
     private var lastLayoutWidth: CGFloat = 0
 
     private let headerView = NSView()
+    private let headerTitleStack = NSStackView()
+    private let headerTagDot = TagColorDotView(color: .defaultColor, diameter: 10)
     private let titleField = NSTextField(labelWithString: "")
     private let countField = NSTextField(labelWithString: "")
     private let countSkeletonPill = SkeletonBlockView(cornerRadius: 4)
@@ -135,7 +138,16 @@ final class CardListViewController: NSViewController {
         countSkeletonPill.isHidden = true
         countSkeletonPill.alphaValue = 0
 
-        headerView.addSubview(titleField)
+        headerTagDot.isHidden = true
+
+        headerTitleStack.orientation = .horizontal
+        headerTitleStack.alignment = .centerY
+        headerTitleStack.spacing = 7
+        headerTitleStack.translatesAutoresizingMaskIntoConstraints = false
+        headerTitleStack.addArrangedSubview(headerTagDot)
+        headerTitleStack.addArrangedSubview(titleField)
+
+        headerView.addSubview(headerTitleStack)
         headerView.addSubview(countField)
         headerView.addSubview(countSkeletonPill)
 
@@ -188,9 +200,9 @@ final class CardListViewController: NSViewController {
             headerView.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -0.5),
             headerView.heightAnchor.constraint(equalToConstant: 40),
 
-            titleField.leadingAnchor.constraint(equalTo: headerView.leadingAnchor, constant: 14),
-            titleField.bottomAnchor.constraint(equalTo: headerView.bottomAnchor, constant: -8),
-            titleField.trailingAnchor.constraint(lessThanOrEqualTo: countField.leadingAnchor, constant: -8),
+            headerTitleStack.leadingAnchor.constraint(equalTo: headerView.leadingAnchor, constant: 14),
+            headerTitleStack.bottomAnchor.constraint(equalTo: headerView.bottomAnchor, constant: -8),
+            headerTitleStack.trailingAnchor.constraint(lessThanOrEqualTo: countField.leadingAnchor, constant: -8),
 
             countField.trailingAnchor.constraint(equalTo: headerView.trailingAnchor, constant: -14),
             countField.lastBaselineAnchor.constraint(equalTo: titleField.lastBaselineAnchor),
@@ -311,7 +323,8 @@ final class CardListViewController: NSViewController {
         category: CardCategory,
         privacy: VaultPrivacy,
         searchQuery: String,
-        lockMode: CardListLockMode
+        lockMode: CardListLockMode,
+        tagColorPalette: [String: TagColor] = [:]
     ) {
         let normalizedQuery = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         let previousCategory = self.category
@@ -324,9 +337,10 @@ final class CardListViewController: NSViewController {
         self.privacy = privacy
         self.searchQuery = normalizedQuery
         self.lockMode = lockMode
+        self.tagColorPalette = tagColorPalette
         self.hasLoadedOnce = true
 
-        titleField.stringValue = category.displayTitle
+        updateHeaderTitle()
         countField.stringValue = formattedItemCount(newPresentation.totalVisibleCount)
         updateEmptyStateContent(hasSearchQuery: !normalizedQuery.isEmpty)
         applyLockPresentation(animated: shouldAnimateLock)
@@ -444,11 +458,21 @@ final class CardListViewController: NSViewController {
         if lockMode.isLocked {
             lockBannerView.configure(for: lockMode)
         }
-        titleField.stringValue = category.displayTitle
+        updateHeaderTitle()
         countField.stringValue = formattedItemCount(presentation.totalVisibleCount)
         updateEmptyStateContent(hasSearchQuery: !searchQuery.isEmpty)
         rebuildOrSyncViews()
         layoutDocumentSubviews()
+    }
+
+    private func updateHeaderTitle() {
+        titleField.stringValue = category.displayTitle
+        if case .tag(let tag) = category {
+            headerTagDot.setColor(tagColorPalette[tag] ?? .defaultColor)
+            headerTagDot.isHidden = false
+        } else {
+            headerTagDot.isHidden = true
+        }
     }
 
     // MARK: - View Construction & Synchronization
@@ -601,11 +625,13 @@ final class CardListViewController: NSViewController {
                 showCategoryFallback: category.showsCategoryFallbackInList
             )
             let anchorBadge = rowBadge(for: group.anchor, at: now)
+            let anchorTagColors = group.anchor.resolvedTagColors(using: tagColorPalette, limit: 3)
             let childModels = group.children.map { child in
                 CardStackChildModel(
                     card: child,
                     subtitle: child.listSummary(privacy: privacy, showCategoryFallback: false),
                     badge: rowBadge(for: child, at: now),
+                    tagColors: child.resolvedTagColors(using: tagColorPalette, limit: 3),
                     categoryTitle: child.itemCategory.title,
                     isSelected: child.id == targetSelectedID,
                     isManual: group.isManual
@@ -616,6 +642,7 @@ final class CardListViewController: NSViewController {
                 anchor: group.anchor,
                 anchorSubtitle: anchorSubtitle,
                 anchorBadge: anchorBadge,
+                anchorTagColors: anchorTagColors,
                 children: childModels,
                 isManual: group.isManual,
                 isExpanded: isExpanded,
@@ -674,6 +701,7 @@ final class CardListViewController: NSViewController {
                 card: card,
                 subtitle: subtitle,
                 badge: rowBadge(for: card, at: now),
+                tagColors: card.resolvedTagColors(using: tagColorPalette, limit: 3),
                 isSelected: isSelected,
                 isFocused: isFocused,
                 isLocked: isRowHoverLocked,
@@ -1341,7 +1369,8 @@ final class CardListViewController: NSViewController {
             fl.configure(
                 card: card,
                 subtitle: card.listSummary(privacy: privacy, showCategoryFallback: category.showsCategoryFallbackInList),
-                isChild: false
+                isChild: false,
+                tagColors: card.resolvedTagColors(using: tagColorPalette, limit: 3)
             )
             documentView.addSubview(fl)
             fl.layoutSubtreeIfNeeded()
@@ -1385,7 +1414,8 @@ final class CardListViewController: NSViewController {
             fl.configure(
                 card: card,
                 subtitle: card.listSummary(privacy: privacy, showCategoryFallback: false),
-                isChild: true
+                isChild: true,
+                tagColors: card.resolvedTagColors(using: tagColorPalette, limit: 3)
             )
             documentView.addSubview(fl)
             fl.layoutSubtreeIfNeeded()
@@ -2474,6 +2504,7 @@ private struct CardStackChildModel {
     let card: Card
     let subtitle: String?
     let badge: CardRowBadge
+    let tagColors: [TagColor]
     let categoryTitle: String
     let isSelected: Bool
     let isManual: Bool
@@ -2579,6 +2610,7 @@ private final class CardFlatRowView: NSView {
     private let titleLabel = NSTextField(labelWithString: "")
     private let starView = NSImageView()
     private let titleSpacer = NSView()
+    private let tagDotsView = TagColorDotsClusterView(dotDiameter: 7.5, step: 5, ringWidth: 1.15)
     private let subtitleLabel = NSTextField(labelWithString: "")
     private let expiryPill = NSView()
     private let expiryIcon = NSImageView()
@@ -2649,7 +2681,7 @@ private final class CardFlatRowView: NSView {
         pillStack.translatesAutoresizingMaskIntoConstraints = false
         expiryPill.addSubview(pillStack)
 
-        let titleLine = NSStackView(views: [titleLabel, starView, titleSpacer, expiryPill])
+        let titleLine = NSStackView(views: [titleLabel, starView, titleSpacer, tagDotsView, expiryPill])
         titleLine.orientation = .horizontal
         titleLine.alignment = .centerY
         titleLine.spacing = 5
@@ -2706,6 +2738,7 @@ private final class CardFlatRowView: NSView {
         card: Card,
         subtitle: String?,
         badge: CardRowBadge,
+        tagColors: [TagColor],
         isSelected: Bool,
         isFocused: Bool,
         isLocked: Bool,
@@ -2716,6 +2749,7 @@ private final class CardFlatRowView: NSView {
         iconBadge.configure(for: card, isActiveAccent: isSelected && isFocused)
         titleLabel.stringValue = card.title.isEmpty ? L10n.text("list.untitled") : card.title
         starView.isHidden = !card.favorite
+        tagDotsView.configure(colors: tagColors)
 
         let hasSub = !(subtitle ?? "").isEmpty
         subtitleLabel.stringValue = subtitle ?? ""
@@ -2832,6 +2866,7 @@ private final class CardFlatRowView: NSView {
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: VaultColor.stackCard0, selectedProgress: 0)
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
                 return
 
@@ -2843,6 +2878,7 @@ private final class CardFlatRowView: NSView {
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: NSColor(cgColor: compositedSRGBColor(VaultColor.dangerBg, over: VaultColor.listBg)), selectedProgress: 0)
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
                 return
 
@@ -2857,6 +2893,7 @@ private final class CardFlatRowView: NSView {
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: VaultColor.stackCard0, selectedProgress: 0)
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
                 return
 
@@ -2874,6 +2911,12 @@ private final class CardFlatRowView: NSView {
             titleLabel.textColor = blendedCardColor(VaultColor.ink, .white, t: selectedProgress)
             subtitleLabel.textColor = blendedCardColor(VaultColor.inkSecondary, NSColor.white.withAlphaComponent(0.84), t: selectedProgress)
             starView.contentTintColor = blendedCardColor(VaultColor.favoriteInk, .white, t: selectedProgress)
+            let opaqueNeutralRing: NSColor = isSelected && !activeBlue
+                ? (NSColor(cgColor: compositedSRGBColor(VaultColor.sidebarSelection, over: VaultColor.listBg)) ?? VaultColor.listBg)
+                : (!isLocked && isHovered
+                    ? (NSColor(cgColor: compositedSRGBColor(VaultColor.hoverFill, over: VaultColor.listBg)) ?? VaultColor.listBg)
+                    : VaultColor.listBg)
+            tagDotsView.updateAppearance(ringColor: opaqueNeutralRing, selectedProgress: selectedProgress)
             applyBadgeColors(badge, activeBlue: activeBlue, pill: expiryPill, icon: expiryIcon, label: expiryLabel,
                              selectionProgress: selectedProgress)
         }
@@ -3145,6 +3188,7 @@ private final class CardStackParentView: NSView {
     private let titleLabel = NSTextField(labelWithString: "")
     private let starView = NSImageView()
     private let titleSpacer = NSView()
+    private let tagDotsView = TagColorDotsClusterView(dotDiameter: 7.5, step: 5, ringWidth: 1.15)
     private let subtitleLabel = NSTextField(labelWithString: "")
     private let expiryPill = NSView()
     private let expiryIcon = NSImageView()
@@ -3155,6 +3199,8 @@ private final class CardStackParentView: NSView {
     private let dissolveLabel = NSTextField(labelWithString: "")
     private let textStack = NSStackView()
     let toggleButton = StackToggleButton()
+
+    private var hasTagColors = false
 
     private var isManual = false
     private var isSelected = false
@@ -3247,7 +3293,7 @@ private final class CardStackParentView: NSView {
         dissolveLabel.translatesAutoresizingMaskIntoConstraints = false
         dissolvePill.addSubview(dissolveLabel)
 
-        let titleLine = NSStackView(views: [titleLabel, starView, manualPeerPill, expiryPill, titleSpacer])
+        let titleLine = NSStackView(views: [titleLabel, starView, manualPeerPill, expiryPill, titleSpacer, tagDotsView])
         titleLine.orientation = .horizontal
         titleLine.alignment = .centerY
         titleLine.spacing = 5
@@ -3317,6 +3363,7 @@ private final class CardStackParentView: NSView {
         card: Card,
         subtitle: String?,
         badge: CardRowBadge,
+        tagColors: [TagColor],
         childCount: Int,
         isManual: Bool,
         isExpanded: Bool,
@@ -3327,12 +3374,15 @@ private final class CardStackParentView: NSView {
     ) {
         self.badge = badge
         self.isManual = isManual
+        self.hasTagColors = !tagColors.isEmpty
         manualPeerPill.isHidden = !isManual
         manualPeerLabel.stringValue = L10n.text("list.manual.peer_badge")
         dissolveLabel.stringValue = L10n.text("list.manual.will_dissolve")
         iconBadge.configure(for: card, isActiveAccent: isSelected && isFocused)
         titleLabel.stringValue = card.title.isEmpty ? L10n.text("list.untitled") : card.title
         starView.isHidden = !card.favorite
+        tagDotsView.configure(colors: tagColors)
+        tagDotsView.isHidden = tagColors.isEmpty || dragHighlight == .dissolvePreview
 
         let hasSub = !(subtitle ?? "").isEmpty
         subtitleLabel.stringValue = subtitle ?? ""
@@ -3353,6 +3403,7 @@ private final class CardStackParentView: NSView {
         guard dragHighlight != state else { return }
         dragHighlight = state
         dissolvePill.isHidden = state != .dissolvePreview
+        tagDotsView.isHidden = !hasTagColors || state == .dissolvePreview
         needsDisplay = true
         updateAppearance()
     }
@@ -3421,19 +3472,22 @@ private final class CardStackParentView: NSView {
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: VaultColor.stackCard0, selectedProgress: 0)
                 manualPeerPill.layer?.backgroundColor = VaultColor.accentSoft.cgColor
                 manualPeerLabel.textColor = VaultColor.accentText
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
                 return
 
             case .targetRejected:
-                layer?.backgroundColor = compositedSRGBColor(VaultColor.dangerBg, over: VaultColor.stackCard0)
+                let rejectedBg = compositedSRGBColor(VaultColor.dangerBg, over: VaultColor.stackCard0)
+                layer?.backgroundColor = rejectedBg
                 layer?.borderWidth = 1.5
                 layer?.borderColor = VaultColor.dangerInk.cgColor
                 layer?.shadowOpacity = 0
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: NSColor(cgColor: rejectedBg) ?? VaultColor.stackCard0, selectedProgress: 0)
                 manualPeerPill.layer?.backgroundColor = VaultColor.pillBg.cgColor
                 manualPeerLabel.textColor = VaultColor.inkSecondary
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
@@ -3467,20 +3521,26 @@ private final class CardStackParentView: NSView {
                 titleLabel.textColor = .white
                 subtitleLabel.textColor = NSColor.white.withAlphaComponent(0.84)
                 starView.contentTintColor = .white
+                tagDotsView.updateAppearance(ringColor: VaultColor.accent, selectedProgress: 1)
                 manualPeerPill.layer?.backgroundColor = NSColor.white.withAlphaComponent(0.20).cgColor
                 manualPeerLabel.textColor = .white
                 applyBadgeColors(badge, activeBlue: true, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
             } else {
+                let rowRingColor: NSColor
                 if isSelected {
                     // Composite over opaque stackCard0 so folded child cards underneath never bleed through.
-                    layer?.backgroundColor = compositedSRGBColor(VaultColor.sidebarSelection, over: VaultColor.stackCard0)
+                    let selectedBg = compositedSRGBColor(VaultColor.sidebarSelection, over: VaultColor.stackCard0)
+                    layer?.backgroundColor = selectedBg
                     layer?.borderColor = VaultColor.stackBorder.cgColor
+                    rowRingColor = NSColor(cgColor: selectedBg) ?? VaultColor.stackCard0
                 } else if !isLocked && isHovered {
                     layer?.backgroundColor = VaultColor.stackParentHover.cgColor
                     layer?.borderColor = VaultColor.stackBorderHover.cgColor
+                    rowRingColor = VaultColor.stackParentHover
                 } else {
                     layer?.backgroundColor = VaultColor.stackCard0.cgColor
                     layer?.borderColor = VaultColor.stackBorder.cgColor
+                    rowRingColor = VaultColor.stackCard0
                 }
                 layer?.shadowColor = NSColor.black.cgColor
                 layer?.shadowOpacity = isDark ? 0.36 : 0.065
@@ -3490,6 +3550,7 @@ private final class CardStackParentView: NSView {
                 titleLabel.textColor = VaultColor.ink
                 subtitleLabel.textColor = VaultColor.inkSecondary
                 starView.contentTintColor = VaultColor.favoriteInk
+                tagDotsView.updateAppearance(ringColor: rowRingColor, selectedProgress: 0)
                 manualPeerPill.layer?.backgroundColor = VaultColor.accentSoft.cgColor
                 manualPeerLabel.textColor = VaultColor.accentText
                 applyBadgeColors(badge, activeBlue: false, pill: expiryPill, icon: expiryIcon, label: expiryLabel)
@@ -3611,6 +3672,7 @@ private final class CardStackChildView: NSView {
     private var isCardInteractive = false
     private var isPeekInteractive = false
     private var badge: CardRowBadge = .none
+    private let tagDotsView = TagColorDotsClusterView(dotDiameter: 7, step: 4.5, ringWidth: 1.1)
     private var tracking: NSTrackingArea?
 
     private var canHover: Bool {
@@ -3678,7 +3740,7 @@ private final class CardStackChildView: NSView {
         pillStack.translatesAutoresizingMaskIntoConstraints = false
         expiryPill.addSubview(pillStack)
 
-        let titleLine = NSStackView(views: [titleLabel, starView, expiryPill, titleSpacer])
+        let titleLine = NSStackView(views: [titleLabel, starView, expiryPill, titleSpacer, tagDotsView])
         titleLine.orientation = .horizontal
         titleLine.alignment = .centerY
         titleLine.spacing = 4
@@ -3793,6 +3855,7 @@ private final class CardStackChildView: NSView {
         iconBadge.configure(for: model.card, isActiveAccent: model.isSelected && isFocused && visualProgress > 0.12)
         titleLabel.stringValue = model.card.title.isEmpty ? L10n.text("list.untitled") : model.card.title
         starView.isHidden = !model.card.favorite
+        tagDotsView.configure(colors: model.tagColors)
 
         let hasSub = !(model.subtitle ?? "").isEmpty
         subtitleLabel.stringValue = model.subtitle ?? ""
@@ -3933,6 +3996,10 @@ private final class CardStackChildView: NSView {
             titleLabel.textColor = blendedCardColor(VaultColor.ink, .white, t: selectedProgress)
             subtitleLabel.textColor = blendedCardColor(VaultColor.inkSecondary, NSColor.white.withAlphaComponent(0.86), t: selectedProgress)
             starView.contentTintColor = blendedCardColor(VaultColor.favoriteInk, .white, t: selectedProgress)
+            let childRingColor: NSColor = isSelected && !activeBlue
+                ? (NSColor(cgColor: compositedSRGBColor(VaultColor.sidebarSelection, over: expandedBg)) ?? expandedBg)
+                : expandedBg
+            tagDotsView.updateAppearance(ringColor: childRingColor, selectedProgress: selectedProgress)
             categoryPill.layer?.backgroundColor = blendedCardColor(VaultColor.pillBg, NSColor.white.withAlphaComponent(0.20), t: selectedProgress).cgColor
             categoryLabel.textColor = blendedCardColor(VaultColor.inkTertiary, NSColor.white.withAlphaComponent(0.94), t: selectedProgress)
             if isManual {
@@ -4098,6 +4165,7 @@ private final class CardStackGroupView: NSView {
         anchor: Card,
         anchorSubtitle: String?,
         anchorBadge: CardRowBadge,
+        anchorTagColors: [TagColor],
         children: [CardStackChildModel],
         isManual: Bool,
         isExpanded: Bool,
@@ -4135,6 +4203,7 @@ private final class CardStackGroupView: NSView {
             card: anchor,
             subtitle: anchorSubtitle,
             badge: anchorBadge,
+            tagColors: anchorTagColors,
             childCount: children.count,
             isManual: isManual,
             isExpanded: isExpanded,

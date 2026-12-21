@@ -11,6 +11,9 @@ struct CardEditorView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var newTagText = ""
+    @State private var selectedNewTagColor: TagColor = .red
+    @State private var userPickedTagColor = false
+    @State private var editingColorTag: String?
     @State private var customProviderText = ""
     @State private var expiryEnabled = false
     @State private var expiryDate = PhoneRenewalCycle.days(180).nextDate(from: .now)
@@ -1655,33 +1658,95 @@ struct CardEditorView: View {
         }
     }
 
+    private var vaultTagPalette: [String: TagColor] {
+        var palette = Card.tagColorPalette(from: allCards)
+        if let draftColors = model.draft.tagColors {
+            for (tag, color) in draftColors {
+                palette[tag] = color
+            }
+        }
+        return palette
+    }
+
+    private var existingQuickPickTags: [(name: String, color: TagColor)] {
+        let applied = Set(model.draft.normalizedTags)
+        let palette = vaultTagPalette
+        var seen = Set<String>()
+        var names: [String] = []
+        for card in allCards {
+            for tag in card.normalizedTags where !applied.contains(tag) && seen.insert(tag).inserted {
+                names.append(tag)
+            }
+        }
+        names.sort { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        return names.map { ($0, palette[$0] ?? .defaultColor) }
+    }
+
+    private var pendingNewTagName: String {
+        let raw = newTagText
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        return raw.isEmpty ? selectedNewTagColor.title : raw
+    }
+
+    private var canAddPendingTag: Bool {
+        let name = pendingNewTagName
+        return !name.isEmpty && !(model.draft.tags ?? []).contains(name)
+    }
+
+    private func commitNewTag() {
+        let raw = newTagText
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        let name = raw.isEmpty ? selectedNewTagColor.title : raw
+        guard !name.isEmpty else { return }
+        let palette = vaultTagPalette
+        let resolvedColor: TagColor
+        if !raw.isEmpty, !userPickedTagColor, let existing = palette[name] {
+            resolvedColor = existing
+        } else {
+            resolvedColor = selectedNewTagColor
+        }
+        model.addTag(name, color: resolvedColor, existingPalette: palette)
+        newTagText = ""
+        userPickedTagColor = false
+    }
+
     private var tagsEditorCard: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let palette = vaultTagPalette
+        let quickPicks = existingQuickPickTags
+        let activeTags = model.draft.normalizedTags
+
+        return VStack(alignment: .leading, spacing: 6) {
             Text(L10n.text("sidebar.tags"))
                 .font(.system(size: 11.5, weight: .semibold))
                 .foregroundStyle(VaultColor.swInkSecondary)
                 .padding(.horizontal, 6)
 
             VStack(alignment: .leading, spacing: 10) {
-                if let tags = model.draft.tags, !tags.isEmpty {
+                if !activeTags.isEmpty {
                     FlowTagsLayout(spacing: 6) {
-                        ForEach(tags, id: \.self) { tag in
+                        ForEach(activeTags, id: \.self) { tag in
                             let isTagExiting = exitingTags.contains(tag)
-                            HStack(spacing: 4) {
-                                Text("#\(tag)")
-                                    .font(.system(size: 12, weight: .medium))
-                                Button {
+                            let tagColor = model.draft.tagColor(for: tag, fallback: palette)
+                            EditorTagChipView(
+                                tag: tag,
+                                tagColor: tagColor,
+                                isPopoverPresented: Binding(
+                                    get: { editingColorTag == tag },
+                                    set: { presented in
+                                        editingColorTag = presented ? tag : (editingColorTag == tag ? nil : editingColorTag)
+                                    }
+                                ),
+                                onSelectColor: { color in
+                                    model.setTagColor(color, for: tag)
+                                    editingColorTag = nil
+                                },
+                                onRemove: {
+                                    if editingColorTag == tag { editingColorTag = nil }
                                     requestRemoveTag(tag)
-                                } label: {
-                                    Image(kubai: .close, size: 13)
-                                        .accessibilityLabel(L10n.format("editor.remove_tag", tag))
                                 }
-                                .buttonStyle(.plain)
-                            }
-                            .foregroundStyle(VaultColor.swInkSecondary)
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 4)
-                            .background(VaultColor.swPillBg, in: Capsule())
+                            )
                             .opacity(isTagExiting ? 0 : 1)
                             .scaleEffect(isTagExiting ? 0.92 : 1, anchor: .center)
                             .offset(x: isTagExiting ? -6 : 0)
@@ -1692,24 +1757,57 @@ struct CardEditorView: View {
                 }
 
                 HStack(spacing: 8) {
-                    TextField(L10n.text("editor.add_tag"), text: $newTagText)
-                        .textFieldStyle(.plain)
-                        .font(.system(size: 13))
-                        .padding(.horizontal, 10)
-                        .frame(height: VaultFormMetrics.fieldHeight)
-                        .background(VaultColor.swInputBg, in: RoundedRectangle(cornerRadius: VaultFormMetrics.cornerRadius, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: VaultFormMetrics.cornerRadius, style: .continuous)
-                                .strokeBorder(VaultColor.swCardBorder, lineWidth: 0.5)
-                        )
-                        .onSubmit {
-                            model.addTag(newTagText)
-                            newTagText = ""
+                    Text(L10n.text("editor.tag_color"))
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(VaultColor.swInkTertiary)
+
+                    HStack(spacing: 3) {
+                        ForEach(TagColor.allCases, id: \.self) { color in
+                            TagColorSwatchButton(
+                                tagColor: color,
+                                isSelected: selectedNewTagColor == color,
+                                onSelect: {
+                                    selectedNewTagColor = color
+                                    userPickedTagColor = true
+                                }
+                            )
                         }
+                    }
+
+                    Spacer(minLength: 0)
+                }
+
+                HStack(spacing: 8) {
+                    TextField(
+                        L10n.format("editor.add_tag_placeholder", selectedNewTagColor.title),
+                        text: $newTagText
+                    )
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 13))
+                    .padding(.horizontal, 10)
+                    .frame(height: VaultFormMetrics.fieldHeight)
+                    .background(VaultColor.swInputBg, in: RoundedRectangle(cornerRadius: VaultFormMetrics.cornerRadius, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: VaultFormMetrics.cornerRadius, style: .continuous)
+                            .strokeBorder(VaultColor.swCardBorder, lineWidth: 0.5)
+                    )
+                    .onChange(of: newTagText) { _, updated in
+                        guard !userPickedTagColor else { return }
+                        let trimmed = updated
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+                            .trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+                        if !trimmed.isEmpty, let existing = palette[trimmed] {
+                            selectedNewTagColor = existing
+                        }
+                    }
+                    .onSubmit {
+                        if canAddPendingTag {
+                            commitNewTag()
+                        }
+                    }
 
                     Button {
-                        model.addTag(newTagText)
-                        newTagText = ""
+                        commitNewTag()
                     } label: {
                         Text(L10n.text("editor.add"))
                             .font(.system(size: 12.5, weight: .medium))
@@ -1723,8 +1821,28 @@ struct CardEditorView: View {
                             )
                     }
                     .buttonStyle(.plain)
-                    .disabled(newTagText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .opacity(newTagText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.45 : 1)
+                    .disabled(!canAddPendingTag)
+                    .opacity(canAddPendingTag ? 1 : 0.45)
+                }
+
+                if !quickPicks.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L10n.text("editor.existing_tags"))
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(VaultColor.swInkTertiary)
+
+                        FlowTagsLayout(spacing: 6) {
+                            ForEach(quickPicks, id: \.name) { item in
+                                QuickPickTagPillButton(
+                                    name: item.name,
+                                    color: item.color,
+                                    onAdd: {
+                                        model.addTag(item.name, color: item.color, existingPalette: palette)
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
             }
             .padding(14)
@@ -1734,6 +1852,129 @@ struct CardEditorView: View {
                     .strokeBorder(VaultColor.swCardBorder, lineWidth: 0.5)
             )
         }
+    }
+}
+
+private struct TagColorSwatchButton: View {
+    let tagColor: TagColor
+    let isSelected: Bool
+    let onSelect: () -> Void
+
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: onSelect) {
+            ZStack {
+                Circle()
+                    .fill(isHovered ? VaultColor.swHover : .clear)
+                    .frame(width: 22, height: 22)
+
+                if isSelected {
+                    Circle()
+                        .strokeBorder(tagColor.color, lineWidth: 1.5)
+                        .frame(width: 18, height: 18)
+                }
+
+                TagColorDot(tagColor: tagColor, size: isSelected ? 11.5 : 12.5)
+            }
+            .frame(width: 22, height: 22)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .help(tagColor.title)
+        .accessibilityLabel(tagColor.title)
+        .onHover { isHovered = $0 }
+    }
+}
+
+private struct EditorTagChipView: View {
+    let tag: String
+    let tagColor: TagColor
+    @Binding var isPopoverPresented: Bool
+    let onSelectColor: (TagColor) -> Void
+    let onRemove: () -> Void
+
+    @State private var isDotHovered = false
+    @State private var isRemoveHovered = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Button {
+                isPopoverPresented = true
+            } label: {
+                ZStack {
+                    Circle()
+                        .fill(isDotHovered ? VaultColor.swHover : .clear)
+                        .frame(width: 16, height: 16)
+                    TagColorDot(tagColor: tagColor, size: 8.5)
+                }
+                .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .help(L10n.format("editor.change_tag_color", tag))
+            .accessibilityLabel(L10n.format("editor.change_tag_color", tag))
+            .onHover { isDotHovered = $0 }
+            .popover(isPresented: $isPopoverPresented, arrowEdge: .bottom) {
+                HStack(spacing: 4) {
+                    ForEach(TagColor.allCases, id: \.self) { color in
+                        TagColorSwatchButton(
+                            tagColor: color,
+                            isSelected: color == tagColor,
+                            onSelect: { onSelectColor(color) }
+                        )
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+            }
+
+            Text(tag)
+                .font(.system(size: 12, weight: .medium))
+
+            Button(action: onRemove) {
+                Image(kubai: .close, size: 12.5)
+                    .foregroundStyle(isRemoveHovered ? VaultColor.swInk : VaultColor.swInkSecondary)
+                    .frame(width: 15, height: 15)
+                    .contentShape(Circle())
+                    .accessibilityLabel(L10n.format("editor.remove_tag", tag))
+            }
+            .buttonStyle(.plain)
+            .onHover { isRemoveHovered = $0 }
+        }
+        .foregroundStyle(VaultColor.swInkSecondary)
+        .padding(.leading, 6)
+        .padding(.trailing, 7)
+        .padding(.vertical, 3.5)
+        .background(VaultColor.swPillBg, in: Capsule())
+    }
+}
+
+private struct QuickPickTagPillButton: View {
+    let name: String
+    let color: TagColor
+    let onAdd: () -> Void
+
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: onAdd) {
+            HStack(spacing: 5) {
+                TagColorDot(tagColor: color, size: 7.5)
+                Text(name)
+                    .font(.system(size: 11.5, weight: .medium))
+            }
+            .foregroundStyle(isHovered ? VaultColor.swInk : VaultColor.swInkSecondary)
+            .padding(.horizontal, 8.5)
+            .padding(.vertical, 3.5)
+            .background(isHovered ? VaultColor.swHover : VaultColor.swInputBg, in: Capsule())
+            .overlay(
+                Capsule()
+                    .strokeBorder(VaultColor.swCardBorder, lineWidth: 0.5)
+            )
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovered = $0 }
     }
 }
 

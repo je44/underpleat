@@ -1,7 +1,7 @@
 import AppKit
 
 /// Full-height dual-mode macOS Sidebar (212pt expanded ↔ 56pt icon rail) with synchronized
-/// surface crossfade, right-to-left text clip fade, shared `#` tag anchor, and prototype tag popover.
+/// surface crossfade, right-to-left text clip fade, native macOS color tag dots, and floating tag popover.
 @MainActor
 final class SidebarViewController: NSViewController {
     weak var popoverHostView: NSView?
@@ -13,6 +13,7 @@ final class SidebarViewController: NSViewController {
         var favorites = 0
         var byCategory: [ItemCategory: Int] = [:]
         var byTag: [String: Int] = [:]
+        var tagColors: [String: TagColor] = [:]
         var sortedTags: [String] = []
 
         func count(for category: CardCategory) -> Int {
@@ -38,10 +39,15 @@ final class SidebarViewController: NSViewController {
                     }
                 }
             }
+            tally.tagColors = Card.tagColorPalette(from: cards)
             tally.sortedTags = tally.byTag.keys.sorted {
                 $0.localizedCaseInsensitiveCompare($1) == .orderedAscending
             }
             return tally
+        }
+
+        func tagColor(for name: String) -> TagColor {
+            tagColors[name] ?? .defaultColor
         }
     }
 
@@ -338,10 +344,21 @@ final class SidebarViewController: NSViewController {
         if hasRenderedOnce && tags == renderedTags {
             for (category, row) in rowViews {
                 row.update(count: tally.count(for: category), isSelected: selectedCategory == category, animated: animateSelection)
+                if case .tag(let tag) = category {
+                    row.updateTagColor(tally.tagColor(for: tag))
+                }
             }
-            tagSectionView?.updateSelection(selectedCategory: selectedCategory, counts: tally.byTag)
+            tagSectionView?.updateSelection(
+                selectedCategory: selectedCategory,
+                counts: tally.byTag,
+                tags: tags,
+                tagColors: tally.tagColors
+            )
             if let tagPopoverOverlay {
-                tagPopoverOverlay.update(tags: tags.map { ($0, tally.byTag[$0] ?? 0) }, selectedCategory: selectedCategory)
+                tagPopoverOverlay.update(
+                    tags: tags.map { ($0, tally.tagColor(for: $0), tally.byTag[$0] ?? 0) },
+                    selectedCategory: selectedCategory
+                )
             }
             return
         }
@@ -449,7 +466,7 @@ final class SidebarViewController: NSViewController {
             groupRows[group] = rowsForGroup
         }
 
-        // Tags section with shared `#` anchor icon that never moves or fades across collapse/expand
+        // Tags section with macOS Finder color dots and collapsed multi-dot popover trigger
         if !tags.isEmpty {
             addSpacer(8, to: expandedStack)
             let tagHeader = SidebarGroupHeaderView(title: L10n.text("sidebar.tags"), collapsed: false, collapsible: false)
@@ -461,18 +478,19 @@ final class SidebarViewController: NSViewController {
             tagHeaderView = tagHeader
 
             var tagRows: [SidebarItemRowView] = []
-            for (index, tag) in tags.enumerated() {
+            for tag in tags {
                 let category = CardCategory.tag(tag)
                 activeCategories.insert(category)
-                let showsIcon = (index > 0)
-                let row = makeOrUpdateRow(category, showsIcon: showsIcon, animated: animateSelection)
+                let row = makeOrUpdateRow(category, showsIcon: true, animated: animateSelection)
                 tagRows.append(row)
             }
 
             let section = SidebarTagSectionView(
                 tagRows: tagRows,
                 selectedCategory: selectedCategory,
-                counts: tally.byTag
+                counts: tally.byTag,
+                tags: tags,
+                tagColors: tally.tagColors
             )
             section.setInteractionLocked(isInteractionLocked)
             section.setTargetCollapsed(isCollapsed)
@@ -508,18 +526,27 @@ final class SidebarViewController: NSViewController {
 
     private func makeOrUpdateRow(_ category: CardCategory, showsIcon: Bool, animated: Bool) -> SidebarItemRowView {
         let itemCount = tally.count(for: category)
+        let resolvedTagColor: TagColor? = if case .tag(let name) = category {
+            tally.tagColor(for: name)
+        } else {
+            nil
+        }
         if let existing = rowViews[category], existing.showsIcon == showsIcon {
             existing.isInteractionLocked = isInteractionLocked
             existing.setTargetCollapsed(isCollapsed)
             existing.applyTransitionProgress(collapseProgress)
             existing.update(count: itemCount, isSelected: selectedCategory == category, animated: animated)
+            if let resolvedTagColor {
+                existing.updateTagColor(resolvedTagColor)
+            }
             return existing
         }
         let row = SidebarItemRowView(
             category: category,
             count: itemCount,
             isSelected: selectedCategory == category,
-            showsIcon: showsIcon
+            showsIcon: showsIcon,
+            tagColor: resolvedTagColor
         )
         row.isInteractionLocked = isInteractionLocked
         row.setTargetCollapsed(isCollapsed)
@@ -543,7 +570,7 @@ final class SidebarViewController: NSViewController {
         guard !tags.isEmpty else { return }
 
         let anchorRectInHost = host.convert(anchorView.bounds, from: anchorView)
-        let items = tags.map { ($0, tally.byTag[$0] ?? 0) }
+        let items = tags.map { ($0, tally.tagColor(for: $0), tally.byTag[$0] ?? 0) }
         let overlay = SidebarTagPopoverOverlay(
             tags: items,
             selectedCategory: selectedCategory,
@@ -732,19 +759,6 @@ private final class SoftFadeClipView: NSView {
     }
 }
 
-private final class SidebarHashIconView: NSImageView {
-    init(size: CGFloat) {
-        super.init(frame: NSRect(x: 0, y: 0, width: size, height: size))
-        translatesAutoresizingMaskIntoConstraints = false
-        image = KubaiLineIcon.hash.image(size: size)
-        contentTintColor = VaultColor.iconInk
-    }
-
-    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
-
-    override func hitTest(_ point: NSPoint) -> NSView? { nil }
-}
-
 private final class SidebarGroupHeaderView: NSView {
     var onToggle: (() -> Void)?
     var isInteractionLocked = false
@@ -878,6 +892,7 @@ private final class SidebarItemRowView: NSView {
     private static let textCollapsedOffset: CGFloat = -4
 
     private let kubaiIconView: KubaiDuotoneIconView?
+    private let tagDotView: TagColorDotView?
     private let textClipContainer = SoftFadeClipView(
         expandedWidth: VaultMetrics.sidebarExpandedWidth - 20 - SidebarItemRowView.textClipLeading,
         leadingFadeAtRest: SidebarItemRowView.textExpandedOffset,
@@ -889,7 +904,7 @@ private final class SidebarItemRowView: NSView {
     private let titleLabel: NSTextField
     private let countLabel: NSTextField
 
-    init(category: CardCategory, count: Int, isSelected: Bool, showsIcon: Bool = true) {
+    init(category: CardCategory, count: Int, isSelected: Bool, showsIcon: Bool = true, tagColor: TagColor? = nil) {
         self.category = category
         self.currentCount = count
         self.isSelectedRow = isSelected
@@ -897,6 +912,11 @@ private final class SidebarItemRowView: NSView {
         self.kubaiIconView = showsIcon ? category.kubaiIconName.flatMap {
             KubaiDuotoneIconView(iconName: $0, accentColor: category.iconNSColor, initialSelected: isSelected)
         } : nil
+        if showsIcon, case .tag = category {
+            self.tagDotView = TagColorDotView(color: tagColor ?? .defaultColor, diameter: 10)
+        } else {
+            self.tagDotView = nil
+        }
         self.titleLabel = NSTextField(labelWithString: category.title)
         self.countLabel = NSTextField(labelWithString: count > 0 ? "\(count)" : "")
 
@@ -973,14 +993,13 @@ private final class SidebarItemRowView: NSView {
                     kubaiIconView.widthAnchor.constraint(equalToConstant: KubaiDuotoneIconView.viewSize),
                     kubaiIconView.heightAnchor.constraint(equalToConstant: KubaiDuotoneIconView.viewSize)
                 ])
-            } else {
-                let hashIcon = SidebarHashIconView(size: 19)
-                addSubview(hashIcon)
+            } else if let tagDotView {
+                addSubview(tagDotView)
                 constraints.append(contentsOf: [
-                    hashIcon.centerXAnchor.constraint(equalTo: leadingAnchor, constant: 18),
-                    hashIcon.centerYAnchor.constraint(equalTo: centerYAnchor),
-                    hashIcon.widthAnchor.constraint(equalToConstant: 19),
-                    hashIcon.heightAnchor.constraint(equalToConstant: 19)
+                    tagDotView.centerXAnchor.constraint(equalTo: leadingAnchor, constant: 18),
+                    tagDotView.centerYAnchor.constraint(equalTo: centerYAnchor),
+                    tagDotView.widthAnchor.constraint(equalToConstant: 10),
+                    tagDotView.heightAnchor.constraint(equalToConstant: 10)
                 ])
             }
         }
@@ -999,6 +1018,10 @@ private final class SidebarItemRowView: NSView {
     func applyTransitionProgress(_ progress: CGFloat) {
         textLeadingConstraint.constant = SidebarProgressiveMath.lerp(Self.textExpandedOffset, Self.textCollapsedOffset, progress)
         textSlideView.alphaValue = SidebarProgressiveMath.textAlpha(for: progress)
+    }
+
+    func updateTagColor(_ color: TagColor) {
+        tagDotView?.setColor(color)
     }
 
     func update(count: Int, isSelected: Bool, animated: Bool) {
@@ -1083,15 +1106,20 @@ private final class SidebarItemRowView: NSView {
     }
 }
 
-/// Hosts expanded tag rows and the collapsed `#` popover trigger under a single stationary `#` icon anchor.
+/// Hosts expanded color-tag rows and the collapsed Finder-dot popover trigger.
 private final class SidebarTagSectionView: NSView {
     var onToggleTagPopover: ((NSView) -> Void)?
 
     private let expandedContainer = HitTestToggleView()
     private let compactButton = SidebarCompactTagsButton()
-    private let sharedHashIcon = SidebarHashIconView(size: 19)
 
-    init(tagRows: [SidebarItemRowView], selectedCategory: CardCategory, counts: [String: Int]) {
+    init(
+        tagRows: [SidebarItemRowView],
+        selectedCategory: CardCategory,
+        counts: [String: Int],
+        tags: [String],
+        tagColors: [String: TagColor]
+    ) {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         wantsLayer = true
@@ -1119,7 +1147,6 @@ private final class SidebarTagSectionView: NSView {
             self.onToggleTagPopover?(self.compactButton)
         }
         addSubview(compactButton)
-        addSubview(sharedHashIcon)
 
         NSLayoutConstraint.activate([
             expandedContainer.topAnchor.constraint(equalTo: topAnchor),
@@ -1135,16 +1162,10 @@ private final class SidebarTagSectionView: NSView {
             compactButton.topAnchor.constraint(equalTo: topAnchor),
             compactButton.leadingAnchor.constraint(equalTo: leadingAnchor),
             compactButton.trailingAnchor.constraint(equalTo: trailingAnchor),
-            compactButton.heightAnchor.constraint(equalToConstant: 28),
-
-            // Pinned at the exact first-row icon slot so the shared `#` stays 100% opaque and stationary.
-            sharedHashIcon.centerXAnchor.constraint(equalTo: leadingAnchor, constant: 18),
-            sharedHashIcon.centerYAnchor.constraint(equalTo: topAnchor, constant: 14),
-            sharedHashIcon.widthAnchor.constraint(equalToConstant: 19),
-            sharedHashIcon.heightAnchor.constraint(equalToConstant: 19)
+            compactButton.heightAnchor.constraint(equalToConstant: 28)
         ])
 
-        updateSelection(selectedCategory: selectedCategory, counts: counts)
+        updateSelection(selectedCategory: selectedCategory, counts: counts, tags: tags, tagColors: tagColors)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -1162,15 +1183,30 @@ private final class SidebarTagSectionView: NSView {
         compactButton.alphaValue = SidebarProgressiveMath.compactButtonAlpha(for: progress)
     }
 
-    func updateSelection(selectedCategory: CardCategory, counts: [String: Int]) {
+    func updateSelection(
+        selectedCategory: CardCategory,
+        counts: [String: Int],
+        tags: [String],
+        tagColors: [String: TagColor]
+    ) {
         if case .tag(let tag) = selectedCategory {
             compactButton.isSelectedTag = true
+            compactButton.setTagColors([tagColors[tag] ?? .defaultColor])
             let itemCount = counts[tag] ?? 0
             compactButton.toolTip = itemCount > 0
-                ? "#\(tag) · \(L10n.format("list.items", itemCount))"
-                : "#\(tag)"
+                ? "\(tag) · \(L10n.format("list.items", itemCount))"
+                : tag
         } else {
             compactButton.isSelectedTag = false
+            var preview: [TagColor] = []
+            for tag in tags {
+                let color = tagColors[tag] ?? .defaultColor
+                if !preview.contains(color) {
+                    preview.append(color)
+                    if preview.count == 3 { break }
+                }
+            }
+            compactButton.setTagColors(preview.isEmpty ? [.defaultColor] : preview)
             compactButton.toolTip = L10n.text("sidebar.tags")
         }
     }
@@ -1207,6 +1243,7 @@ private final class SidebarCompactTagsButton: NSView {
     var isSelectedTag = false { didSet { needsDisplay = true } }
     var isPopoverOpen = false { didSet { needsDisplay = true } }
 
+    private let dotsCluster = TagColorDotsClusterView(dotDiameter: 8.5, step: 4.5, ringWidth: 1.2)
     private var isHovered = false
     private var tracking: NSTrackingArea?
 
@@ -1218,6 +1255,16 @@ private final class SidebarCompactTagsButton: NSView {
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
         setAccessibilityLabel(L10n.text("sidebar.tags"))
+
+        addSubview(dotsCluster)
+        NSLayoutConstraint.activate([
+            dotsCluster.centerXAnchor.constraint(equalTo: leadingAnchor, constant: 18),
+            dotsCluster.centerYAnchor.constraint(equalTo: centerYAnchor)
+        ])
+    }
+
+    func setTagColors(_ colors: [TagColor]) {
+        dotsCluster.configure(colors: colors)
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -1237,6 +1284,7 @@ private final class SidebarCompactTagsButton: NSView {
             } else {
                 layer?.backgroundColor = NSColor.clear.cgColor
             }
+            dotsCluster.updateAppearance(ringColor: VaultColor.sidebarBg)
         }
     }
 
@@ -1450,7 +1498,7 @@ private final class SidebarTagPopoverOverlay: NSView {
     var onSelectTag: ((String) -> Void)?
     var onDismiss: (() -> Void)?
 
-    private var tags: [(name: String, count: Int)]
+    private var tags: [(name: String, color: TagColor, count: Int)]
     private var selectedCategory: CardCategory
     private let anchorRectInHost: NSRect
     private weak var previousFirstResponder: NSResponder?
@@ -1470,7 +1518,7 @@ private final class SidebarTagPopoverOverlay: NSView {
 
     override var acceptsFirstResponder: Bool { true }
 
-    init(tags: [(name: String, count: Int)], selectedCategory: CardCategory, anchorRectInHost: NSRect) {
+    init(tags: [(name: String, color: TagColor, count: Int)], selectedCategory: CardCategory, anchorRectInHost: NSRect) {
         self.tags = tags
         self.selectedCategory = selectedCategory
         self.anchorRectInHost = anchorRectInHost
@@ -1553,7 +1601,7 @@ private final class SidebarTagPopoverOverlay: NSView {
 
         for (index, item) in tags.enumerated() {
             let isSelected = (selectedCategory == .tag(item.name))
-            let row = SidebarTagPopoverRowView(name: item.name, count: item.count, isSelected: isSelected)
+            let row = SidebarTagPopoverRowView(name: item.name, color: item.color, count: item.count, isSelected: isSelected)
             row.onSelect = { [weak self] in
                 self?.onSelectTag?(item.name)
             }
@@ -1572,7 +1620,7 @@ private final class SidebarTagPopoverOverlay: NSView {
         listHeightConstraint.constant = desiredListHeight
     }
 
-    func update(tags: [(name: String, count: Int)], selectedCategory: CardCategory) {
+    func update(tags: [(name: String, color: TagColor, count: Int)], selectedCategory: CardCategory) {
         self.tags = tags
         self.selectedCategory = selectedCategory
         rebuildRows()
@@ -1703,14 +1751,14 @@ private final class SidebarTagPopoverRowView: NSView {
     private let isSelectedRow: Bool
     private var tracking: NSTrackingArea?
 
-    init(name: String, count: Int, isSelected: Bool) {
+    init(name: String, color: TagColor, count: Int, isSelected: Bool) {
         self.isSelectedRow = isSelected
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         wantsLayer = true
         layer?.cornerRadius = 5
 
-        let hashIcon = SidebarHashIconView(size: 13)
+        let colorDot = TagColorDotView(color: color, diameter: 9.5)
         let titleLabel = NSTextField(labelWithString: name)
         titleLabel.font = .systemFont(ofSize: 12, weight: isSelected ? .medium : .regular)
         titleLabel.textColor = VaultColor.ink
@@ -1725,19 +1773,19 @@ private final class SidebarTagPopoverRowView: NSView {
         countLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
         countLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        addSubview(hashIcon)
+        addSubview(colorDot)
         addSubview(titleLabel)
         addSubview(countLabel)
 
         NSLayoutConstraint.activate([
             heightAnchor.constraint(equalToConstant: 30),
 
-            hashIcon.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 9),
-            hashIcon.centerYAnchor.constraint(equalTo: centerYAnchor),
-            hashIcon.widthAnchor.constraint(equalToConstant: 13),
-            hashIcon.heightAnchor.constraint(equalToConstant: 13),
+            colorDot.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 10),
+            colorDot.centerYAnchor.constraint(equalTo: centerYAnchor),
+            colorDot.widthAnchor.constraint(equalToConstant: 9.5),
+            colorDot.heightAnchor.constraint(equalToConstant: 9.5),
 
-            titleLabel.leadingAnchor.constraint(equalTo: hashIcon.trailingAnchor, constant: 8),
+            titleLabel.leadingAnchor.constraint(equalTo: colorDot.trailingAnchor, constant: 8),
             titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: countLabel.leadingAnchor, constant: -8),
             titleLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
 

@@ -437,6 +437,17 @@ struct CardAttachment: Identifiable, Codable, Equatable {
     }
 }
 
+/// macOS Finder's seven standard adaptive color tag slots.
+enum TagColor: String, Codable, CaseIterable, Hashable, Sendable {
+    case red, orange, yellow, green, blue, purple, gray
+
+    static let defaultColor: TagColor = .gray
+
+    var title: String {
+        L10n.text("tag.color.\(rawValue)")
+    }
+}
+
 struct Card: Identifiable, Codable, Equatable {
     var id = UUID()
     var kind: CardKind
@@ -461,6 +472,8 @@ struct Card: Identifiable, Codable, Equatable {
     var template: ItemCategory?
     var sections: [CardSection]?
     var tags: [String]?
+    /// macOS Finder-style color tag assignments keyed by tag name; optional for backward compatibility with existing vaults.
+    var tagColors: [String: TagColor]?
     /// Encrypted backup file copies stored inside the vault; optional for backward compatibility with existing vaults.
     var attachments: [CardAttachment]?
     /// Long-press drag grouping only; separate from editor-selected `linkedIdentityIDs`.
@@ -489,6 +502,112 @@ struct Card: Identifiable, Codable, Equatable {
 
     var isIdentityCard: Bool { itemCategory.isIdentity || kind.isIdentity }
     var backupAttachments: [CardAttachment] { attachments ?? [] }
+
+    var normalizedTags: [String] {
+        guard let tags else { return [] }
+        var seen = Set<String>()
+        var result: [String] = []
+        for raw in tags {
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, seen.insert(trimmed).inserted else { continue }
+            result.append(trimmed)
+        }
+        return result
+    }
+
+    func tagColor(for tag: String, fallback palette: [String: TagColor] = [:]) -> TagColor {
+        tagColors?[tag] ?? palette[tag] ?? .defaultColor
+    }
+
+    /// Up to `limit` distinct tag colors in tag order, matching macOS Finder's list-row dot cluster.
+    func resolvedTagColors(using palette: [String: TagColor] = [:], limit: Int = 3) -> [TagColor] {
+        guard limit > 0 else { return [] }
+        var seen = Set<TagColor>()
+        var colors: [TagColor] = []
+        for tag in normalizedTags {
+            let color = tagColor(for: tag, fallback: palette)
+            if seen.insert(color).inserted {
+                colors.append(color)
+                if colors.count == limit { break }
+            }
+        }
+        return colors
+    }
+
+    /// Resolves canonical vault-wide color per tag; newest `updatedAt` wins on conflict (e.g. merged backup imports).
+    static func tagColorPalette(from cards: [Card]) -> [String: TagColor] {
+        var resolved: [String: (color: TagColor, updatedAt: Date, cardID: String)] = [:]
+        for card in cards {
+            guard let colors = card.tagColors, !colors.isEmpty else { continue }
+            let activeTags = Set(card.normalizedTags)
+            let cardID = card.id.uuidString
+            for (tag, color) in colors where activeTags.contains(tag) {
+                if let existing = resolved[tag] {
+                    if card.updatedAt > existing.updatedAt ||
+                        (card.updatedAt == existing.updatedAt && cardID > existing.cardID) {
+                        resolved[tag] = (color, card.updatedAt, cardID)
+                    }
+                } else {
+                    resolved[tag] = (color, card.updatedAt, cardID)
+                }
+            }
+        }
+        return resolved.mapValues(\.color)
+    }
+
+    /// Prunes stale color keys not present in `normalizedTags` and normalizes empty maps/arrays to `nil`.
+    mutating func normalizeTagsAndColors(inheriting palette: [String: TagColor] = [:]) {
+        let cleaned = normalizedTags
+        tags = cleaned.isEmpty ? nil : cleaned
+        guard !cleaned.isEmpty else {
+            tagColors = nil
+            return
+        }
+        var nextColors: [String: TagColor] = [:]
+        for tag in cleaned {
+            if let explicit = tagColors?[tag] {
+                nextColors[tag] = explicit
+            } else if let inherited = palette[tag] {
+                nextColors[tag] = inherited
+            }
+        }
+        tagColors = nextColors.isEmpty ? nil : nextColors
+    }
+
+    /// Synchronizes tag color assignments across cards. Explicit overrides (e.g. from a freshly saved card) take precedence.
+    static func synchronizeTagColors(
+        in cards: [Card],
+        overrides: [String: TagColor] = [:]
+    ) -> [Card] {
+        var palette = tagColorPalette(from: cards)
+        for (tag, color) in overrides {
+            palette[tag] = color
+        }
+        guard !palette.isEmpty else { return cards }
+        return cards.map { card in
+            let activeTags = card.normalizedTags
+            guard !activeTags.isEmpty else { return card }
+            var updated = card
+            var nextColors = card.tagColors ?? [:]
+            var changed = false
+            for tag in activeTags {
+                if let canonical = palette[tag], nextColors[tag] != canonical {
+                    nextColors[tag] = canonical
+                    changed = true
+                }
+            }
+            let activeSet = Set(activeTags)
+            let filtered = nextColors.filter { activeSet.contains($0.key) }
+            if filtered.count != nextColors.count {
+                nextColors = filtered
+                changed = true
+            }
+            if changed {
+                updated.tagColors = nextColors.isEmpty ? nil : nextColors
+            }
+            return updated
+        }
+    }
 
     /// Identity categories this card is allowed to link to.
     var allowedLinkedIdentityCategories: Set<ItemCategory> {

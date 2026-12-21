@@ -646,7 +646,8 @@ final class WorkspaceViewController: NSViewController, NSSearchFieldDelegate {
             category: selectedCategory,
             privacy: privacy,
             searchQuery: searchQuery,
-            lockMode: listLockMode
+            lockMode: listLockMode,
+            tagColorPalette: Card.tagColorPalette(from: all)
         )
         syncRightState()
     }

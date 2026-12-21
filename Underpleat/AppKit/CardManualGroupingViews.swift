@@ -382,6 +382,7 @@ final class ManualFloatingCardView: NSView {
     private let iconBadge = CardIconBadgeView(cornerRadius: 8.5)
     private let titleLabel = NSTextField(labelWithString: "")
     private let starView = NSImageView()
+    private let tagDotsView = TagColorDotsClusterView(dotDiameter: 7.5, step: 5, ringWidth: 1.15)
     private let subtitleLabel = NSTextField(labelWithString: "")
     private let statusPill = NSView()
     private let statusLabel = NSTextField(labelWithString: "")
@@ -415,7 +416,7 @@ final class ManualFloatingCardView: NSView {
         starView.setContentHuggingPriority(.required, for: .horizontal)
         starView.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-        let titleRow = NSStackView(views: [titleLabel, starView])
+        let titleRow = NSStackView(views: [titleLabel, starView, tagDotsView])
         titleRow.orientation = .horizontal
         titleRow.alignment = .centerY
         titleRow.spacing = 4
@@ -479,7 +480,7 @@ final class ManualFloatingCardView: NSView {
     override var wantsUpdateLayer: Bool { true }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
-    func configure(card: Card, subtitle: String?, isChild: Bool) {
+    func configure(card: Card, subtitle: String?, isChild: Bool, tagColors: [TagColor] = []) {
         let iconSize: CGFloat = isChild ? 30 : 34
         iconLeadingConstraint.constant = isChild ? 11 : 12
         iconWidthConstraint.constant = iconSize
@@ -490,6 +491,7 @@ final class ManualFloatingCardView: NSView {
         titleLabel.stringValue = card.title.isEmpty ? L10n.text("list.untitled") : card.title
         starView.image = isChild ? Self.childStarImage : Self.standaloneStarImage
         starView.isHidden = !card.favorite
+        tagDotsView.configure(colors: tagColors)
 
         let sub = subtitle ?? ""
         subtitleLabel.stringValue = sub
@@ -533,6 +535,7 @@ final class ManualFloatingCardView: NSView {
             titleLabel.textColor = VaultColor.ink
             subtitleLabel.textColor = VaultColor.inkSecondary
             starView.contentTintColor = VaultColor.favoriteInk
+            tagDotsView.updateAppearance(ringColor: VaultColor.stackCard0, selectedProgress: 0)
             statusPill.layer?.backgroundColor = VaultColor.accent.cgColor
         }
     }

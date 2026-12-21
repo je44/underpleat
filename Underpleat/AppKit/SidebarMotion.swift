@@ -116,7 +116,7 @@ enum SidebarProgressiveMath {
         smootherstep((progress - 0.35) / 0.65)
     }
 
-    /// Compact `#` tag pill fades in smoothly as the icon rail forms.
+    /// Compact color-tag pill fades in smoothly as the icon rail forms.
     static func compactButtonAlpha(for progress: CGFloat) -> CGFloat {
         smootherstep((progress - 0.30) / 0.70)
     }

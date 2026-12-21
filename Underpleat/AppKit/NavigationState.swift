@@ -26,10 +26,7 @@ enum CardCategory: Hashable {
     }
 
     var displayTitle: String {
-        switch self {
-        case .tag(let tag): "#\(tag)"
-        default: title
-        }
+        title
     }
 
     /// Only main sidebar sections use animated duotone icons.

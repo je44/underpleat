@@ -421,6 +421,14 @@ final class VaultStore {
         let allowedIDs = Set(cards.filter { card.canLink(to: $0) }.map(\.id))
         var seen = Set<UUID>()
         card.linkedIdentityIDs = card.linkedIdentityIDs.filter { allowedIDs.contains($0) && seen.insert($0).inserted }
+        let previousPalette = Card.tagColorPalette(from: cards)
+        card.normalizeTagsAndColors(inheriting: previousPalette)
+        var tagColorOverrides: [String: TagColor] = [:]
+        if let explicitColors = card.tagColors {
+            for (tag, color) in explicitColors where previousPalette[tag] != color {
+                tagColorOverrides[tag] = color
+            }
+        }
         card.updatedAt = .now
         var next = cards
         if let index = next.firstIndex(where: { $0.id == card.id }) {
@@ -436,6 +444,9 @@ final class VaultStore {
             card.createdAt = card.updatedAt
             card.sortIndex = (cards.map(\.sortIndex).max() ?? -1) + 1
             next.append(card)
+        }
+        if !tagColorOverrides.isEmpty {
+            next = Card.synchronizeTagColors(in: next, overrides: tagColorOverrides)
         }
         pendingCards = next
         return save()
@@ -768,6 +779,7 @@ final class VaultStore {
         }
 
         merged = sanitizeLinkedIdentities(in: merged)
+        merged = Card.synchronizeTagColors(in: merged)
         pendingCards = merged
         guard save() else {
             pendingCards = nil
