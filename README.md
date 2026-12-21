@@ -16,7 +16,7 @@ Underpleat is a quiet, completely offline personal card organizer for macOS that
 
 macOS 14.0+ · 100% Offline · No Accounts or Subscriptions · Native macOS
 
-[Everyday use](#everyday-use) · [Card types](#a-place-for-every-record) · [Security](#security-and-implementation) · [Download & build](#download-and-build)
+[Website](https://underpleat.engawadesk.com) · [Everyday use](#everyday-use) · [Card types](#a-place-for-every-record) · [Security](#security-and-implementation) · [Download & build](#download-and-build)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/overview-dark.png" />

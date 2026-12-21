@@ -16,7 +16,7 @@ Underpleat は macOS のための完全オフライン・プライベートカ�
 
 macOS 14.0+ · 100% オフライン · アカウント・課金不要 · ネイティブ macOS
 
-[使い方](#日々の使い方) · [カード](#記録ごとにふさわしい居場所を) · [安全性](#セキュリティと実装) · [入手とビルド](#入手とビルド)
+[公式サイト](https://underpleat.engawadesk.com) · [使い方](#日々の使い方) · [カード](#記録ごとにふさわしい居場所を) · [安全性](#セキュリティと実装) · [入手とビルド](#入手とビルド)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ja/overview-dark.png" />

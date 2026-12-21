@@ -16,7 +16,7 @@ Underpleat 是专为 macOS 打造的纯离线私人卡片夹——把密码、�
 
 macOS 14.0+ · 100% 纯离线 · 无需账号与订阅 · 原生 macOS 体验
 
-[日常使用](#日常使用) · [卡片类型](#每份资料各有其位) · [安全](#安全与实现) · [下载与编译](#下载与编译)
+[官网](https://underpleat.engawadesk.com) · [日常使用](#日常使用) · [卡片类型](#每份资料各有其位) · [安全](#安全与实现) · [下载与编译](#下载与编译)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/zh-Hans/overview-dark.png" />
