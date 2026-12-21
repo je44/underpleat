@@ -1758,7 +1758,7 @@ private final class SidebarTagPopoverRowView: NSView {
         wantsLayer = true
         layer?.cornerRadius = 5
 
-        let colorDot = TagColorDotView(color: color, diameter: 9.5)
+        let colorDot = TagColorDotView(color: color, diameter: 10)
         let titleLabel = NSTextField(labelWithString: name)
         titleLabel.font = .systemFont(ofSize: 12, weight: isSelected ? .medium : .regular)
         titleLabel.textColor = VaultColor.ink
@@ -1782,8 +1782,8 @@ private final class SidebarTagPopoverRowView: NSView {
 
             colorDot.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 10),
             colorDot.centerYAnchor.constraint(equalTo: centerYAnchor),
-            colorDot.widthAnchor.constraint(equalToConstant: 9.5),
-            colorDot.heightAnchor.constraint(equalToConstant: 9.5),
+            colorDot.widthAnchor.constraint(equalToConstant: 10),
+            colorDot.heightAnchor.constraint(equalToConstant: 10),
 
             titleLabel.leadingAnchor.constraint(equalTo: colorDot.trailingAnchor, constant: 8),
             titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: countLabel.leadingAnchor, constant: -8),

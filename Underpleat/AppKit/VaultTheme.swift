@@ -203,7 +203,7 @@ final class TagColorDotView: NSView {
         translatesAutoresizingMaskIntoConstraints = false
         wantsLayer = true
         layer?.cornerRadius = diameter / 2
-        layer?.borderWidth = 0.65
+        layer?.borderWidth = 0.5
         setContentHuggingPriority(.required, for: .horizontal)
         setContentCompressionResistancePriority(.required, for: .horizontal)
     }
@@ -338,16 +338,22 @@ final class TagColorDotsClusterView: NSView {
 /// Crisp macOS Finder-style color tag dot for SwiftUI detail pills and editor pickers.
 struct TagColorDot: View {
     let tagColor: TagColor
-    var size: CGFloat = 8.5
+    var size: CGFloat = 8
+
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Circle()
-            .fill(tagColor.color)
-            .overlay(
-                Circle()
-                    .strokeBorder(TagColor.dotStrokeColor, lineWidth: 0.65)
+        Canvas { context, canvasSize in
+            let rect = CGRect(origin: .zero, size: canvasSize)
+            context.fill(Path(ellipseIn: rect), with: .color(tagColor.color))
+            context.stroke(
+                Path(ellipseIn: rect.insetBy(dx: 0.25, dy: 0.25)),
+                with: .color(TagColor.dotStrokeColor),
+                lineWidth: 0.5
             )
-            .frame(width: size, height: size)
+        }
+        .id(colorScheme)
+        .frame(width: size, height: size)
     }
 }
 

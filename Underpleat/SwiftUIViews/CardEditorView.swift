@@ -1860,24 +1860,56 @@ private struct TagColorSwatchButton: View {
     let isSelected: Bool
     let onSelect: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var isHovered = false
+
+    private static let buttonSize: CGFloat = 22
+    private static let ringOuterDiameter: CGFloat = 18
+    private static let ringLineWidth: CGFloat = 1.5
+    private static let dotDiameter: CGFloat = 12
 
     var body: some View {
         Button(action: onSelect) {
-            ZStack {
-                Circle()
-                    .fill(isHovered ? VaultColor.swHover : .clear)
-                    .frame(width: 22, height: 22)
+            // Draw outer hover halo, selection ring, and inner dot in one shared Canvas coordinate space
+            // with matching even diameters so every concentric circle shares the exact same pixel center.
+            Canvas { context, size in
+                let center = CGPoint(x: size.width * 0.5, y: size.height * 0.5)
 
-                if isSelected {
-                    Circle()
-                        .strokeBorder(tagColor.color, lineWidth: 1.5)
-                        .frame(width: 18, height: 18)
+                if isHovered {
+                    let hoverRect = CGRect(origin: .zero, size: size)
+                    context.fill(Path(ellipseIn: hoverRect), with: .color(VaultColor.swHover))
                 }
 
-                TagColorDot(tagColor: tagColor, size: isSelected ? 11.5 : 12.5)
+                if isSelected {
+                    let strokeMidDiameter = Self.ringOuterDiameter - Self.ringLineWidth
+                    let ringRect = CGRect(
+                        x: center.x - strokeMidDiameter * 0.5,
+                        y: center.y - strokeMidDiameter * 0.5,
+                        width: strokeMidDiameter,
+                        height: strokeMidDiameter
+                    )
+                    context.stroke(
+                        Path(ellipseIn: ringRect),
+                        with: .color(tagColor.color),
+                        lineWidth: Self.ringLineWidth
+                    )
+                }
+
+                let dotRect = CGRect(
+                    x: center.x - Self.dotDiameter * 0.5,
+                    y: center.y - Self.dotDiameter * 0.5,
+                    width: Self.dotDiameter,
+                    height: Self.dotDiameter
+                )
+                context.fill(Path(ellipseIn: dotRect), with: .color(tagColor.color))
+                context.stroke(
+                    Path(ellipseIn: dotRect.insetBy(dx: 0.25, dy: 0.25)),
+                    with: .color(TagColor.dotStrokeColor),
+                    lineWidth: 0.5
+                )
             }
-            .frame(width: 22, height: 22)
+            .id(colorScheme)
+            .frame(width: Self.buttonSize, height: Self.buttonSize)
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -1894,6 +1926,7 @@ private struct EditorTagChipView: View {
     let onSelectColor: (TagColor) -> Void
     let onRemove: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var isDotHovered = false
     @State private var isRemoveHovered = false
 
@@ -1902,12 +1935,27 @@ private struct EditorTagChipView: View {
             Button {
                 isPopoverPresented = true
             } label: {
-                ZStack {
-                    Circle()
-                        .fill(isDotHovered ? VaultColor.swHover : .clear)
-                        .frame(width: 16, height: 16)
-                    TagColorDot(tagColor: tagColor, size: 8.5)
+                Canvas { context, size in
+                    let center = CGPoint(x: size.width * 0.5, y: size.height * 0.5)
+                    if isDotHovered {
+                        context.fill(Path(ellipseIn: CGRect(origin: .zero, size: size)), with: .color(VaultColor.swHover))
+                    }
+                    let dotDiameter: CGFloat = 8
+                    let dotRect = CGRect(
+                        x: center.x - dotDiameter * 0.5,
+                        y: center.y - dotDiameter * 0.5,
+                        width: dotDiameter,
+                        height: dotDiameter
+                    )
+                    context.fill(Path(ellipseIn: dotRect), with: .color(tagColor.color))
+                    context.stroke(
+                        Path(ellipseIn: dotRect.insetBy(dx: 0.25, dy: 0.25)),
+                        with: .color(TagColor.dotStrokeColor),
+                        lineWidth: 0.5
+                    )
                 }
+                .id(colorScheme)
+                .frame(width: 16, height: 16)
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -1959,7 +2007,7 @@ private struct QuickPickTagPillButton: View {
     var body: some View {
         Button(action: onAdd) {
             HStack(spacing: 5) {
-                TagColorDot(tagColor: color, size: 7.5)
+                TagColorDot(tagColor: color, size: 8)
                 Text(name)
                     .font(.system(size: 11.5, weight: .medium))
             }
