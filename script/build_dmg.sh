@@ -110,7 +110,6 @@ tiffutil -cathidpicheck "$bg_build_dir/background.png" "$bg_build_dir/background
     -out "$mount_dir/.background/background.tiff" >/dev/null
 ditto "$app" "$mount_dir/Underpleat.app"
 ln -s /Applications "$mount_dir/Applications"
-/usr/bin/SetFile -a E "$mount_dir/Underpleat.app"
 /usr/bin/SetFile -a V "$mount_dir/.background"
 
 if [[ -f "$volume_icns" ]]; then
@@ -190,6 +189,9 @@ SWIFT
     /usr/bin/SetFile -a C "$mount_dir"
 fi
 sync
+
+# Finder metadata on the signed app can invalidate strict signature verification.
+codesign --verify --deep --strict "$mount_dir/Underpleat.app"
 
 echo "Detaching staging volume and compressing UDZO DMG..."
 for attempt in 1 2 3 4 5; do
