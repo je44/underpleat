@@ -60,5 +60,7 @@ case "$mode" in
         ;;
     --debug) exec lldb -n Underpleat ;;
     --logs) exec /usr/bin/log stream --info --style compact --predicate 'process == "Underpleat"' ;;
-    --telemetry) exec /usr/bin/log stream --info --style compact --predicate 'subsystem == "io.github.je44.underpleat"' ;;
+    --telemetry)
+        bundle_id="$(/usr/bin/plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")"
+        exec /usr/bin/log stream --info --style compact --predicate "subsystem == \"$bundle_id\"" ;;
 esac

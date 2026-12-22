@@ -153,6 +153,8 @@ Underpleat 會繼續守住「安靜、克制、離線優先」的底線，慢慢
 
 ## 下載與編譯
 
+> **從 v0.1.0 升級** · 新版更換了 Bundle ID，會使用獨立的密碼庫。請先用舊版匯出 `.udpt` 備份並妥善保管 10 個助記詞，首次開啟新版時選擇「從 .udpt 備份恢復資料…」。
+
 ### 下載安裝
 
 前往 [GitHub Releases](https://github.com/je44/underpleat/releases) 下載最新版 `Underpleat.dmg`，開啟映像檔後將 **Underpleat.app** 拖入「**應用程式**」資料夾即可使用。

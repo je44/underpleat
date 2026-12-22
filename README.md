@@ -154,6 +154,8 @@ Underpleat grows carefully without compromising its quiet, offline-first core:
 
 ## Download and build
 
+> **Upgrading from v0.1.0** · The new bundle ID gives this build a separate vault. Before replacing the app, export a `.udpt` backup and keep your 10 recovery words safe. On first launch, choose **Restore from .udpt Backup…**.
+
 ### Download
 
 Download the latest `Underpleat.dmg` from [GitHub Releases](https://github.com/je44/underpleat/releases), open the disk image, and drag **Underpleat.app** into **Applications**.

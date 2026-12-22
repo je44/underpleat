@@ -6,7 +6,7 @@ struct VaultEnvironment {
     let defaults: UserDefaults
 
     static let current: VaultEnvironment = {
-        let bundleID = Bundle.main.bundleIdentifier ?? "io.github.je44.underpleat"
+        let bundleID = Bundle.main.bundleIdentifier ?? "com.engawadesk.underpleat.oss"
         return VaultEnvironment(
             storageDirectory: URL.applicationSupportDirectory.appending(path: bundleID, directoryHint: .isDirectory),
             defaults: .standard

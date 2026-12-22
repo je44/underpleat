@@ -11,7 +11,7 @@ final class ExpiryNotifications {
     }
 
     private static let historyKey = "scheduledPhoneExpiryIDs"
-    private static let logger = Logger(subsystem: "io.github.je44.underpleat", category: "Reminders")
+    private static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Underpleat", category: "Reminders")
     private var task: Task<Void, Never>?
 
     func sync(_ cards: [Card]) {

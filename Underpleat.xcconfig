@@ -1,7 +1,7 @@
 SDKROOT = macosx
 MACOSX_DEPLOYMENT_TARGET = 14.0
 PRODUCT_NAME = Underpleat
-PRODUCT_BUNDLE_IDENTIFIER = io.github.je44.underpleat
+PRODUCT_BUNDLE_IDENTIFIER = com.engawadesk.underpleat.oss
 SWIFT_VERSION = 5.0
 GENERATE_INFOPLIST_FILE = YES
 INFOPLIST_KEY_CFBundleDisplayName = Underpleat

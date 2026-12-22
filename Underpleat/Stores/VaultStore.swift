@@ -96,7 +96,7 @@ final class VaultStore {
     @ObservationIgnored private let disk: VaultDisk
     @ObservationIgnored private let throttle: UnlockThrottle
 
-    private static let logger = Logger(subsystem: "io.github.je44.underpleat", category: "Vault")
+    private static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Underpleat", category: "Vault")
 
     init(environment: VaultEnvironment = .current) {
         self.environment = environment
