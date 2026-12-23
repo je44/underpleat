@@ -21,15 +21,15 @@ func runCardStackLayoutChecks() -> [String: Any] {
         for subtitle: String? in [nil, "Synthetic subtitle"] {
             for manual in [false, true] {
                 let flat = CardFlatRowView(frame: NSRect(x: 10, y: 20, width: width, height: 56))
-                flat.configure(card: card, subtitle: subtitle, badge: .source("Source"), isSelected: false,
-                               isFocused: true, isLocked: false, hideBottomHairline: false)
+                flat.configure(card: card, subtitle: subtitle, badge: .source("Source"), tagColors: [],
+                               isSelected: false, isFocused: true, isLocked: false, hideBottomHairline: false)
                 let parent = CardStackParentView(frame: NSRect(x: 10, y: 20, width: width, height: 58))
-                parent.configure(card: card, subtitle: subtitle, badge: .source("Source"), childCount: 2,
-                                 isManual: manual, isExpanded: true, hasSelectedChild: false,
+                parent.configure(card: card, subtitle: subtitle, badge: .source("Source"), tagColors: [],
+                                 childCount: 2, isManual: manual, isExpanded: true, hasSelectedChild: false,
                                  isSelected: false, isFocused: true, isLocked: false)
                 let child = CardStackChildView(frame: NSRect(x: 10, y: 20, width: width, height: 54))
                 child.configure(model: CardStackChildModel(card: card, subtitle: subtitle, badge: .source("Source"),
-                                                          categoryTitle: "Note", isSelected: false, isManual: manual),
+                                                          tagColors: [], categoryTitle: "Note", isSelected: false, isManual: manual),
                                 depthIndex: 0, isExpanded: true, isAnimating: false, isFocused: true, isLocked: false)
                 for (name, row) in [("flat", flat as NSView), ("parent", parent as NSView), ("child", child as NSView)] {
                     document.addSubview(row)
@@ -56,14 +56,16 @@ func runCardStackLayoutChecks() -> [String: Any] {
     }
     window.orderOut(nil)
     let controllerChecks = CardListViewController().checkAnimatedLayout()
+    let categoryChecks = CardListViewController().checkFoldedCategoryReturn()
     let dragReturnChecks = CardListViewController().checkSelectedDragReturn()
     let detachSlotChecks = CardListViewController().checkDetachSlotLayout()
     let chargeChecks = checkChargeBorderMotion()
     return ["passed": maxDrift.values.allSatisfy { $0 < 0.001 } && controllerChecks["passed"] as? Bool == true &&
                 dragReturnChecks["passed"] as? Bool == true && detachSlotChecks["passed"] as? Bool == true &&
-                chargeChecks["passed"] as? Bool == true,
+                chargeChecks["passed"] as? Bool == true && categoryChecks["passed"] as? Bool == true,
             "samples": samples, "maximumLocalVerticalDriftPoints": maxDrift,
             "controller": controllerChecks, "dragReturn": dragReturnChecks,
+            "foldedCategoryReturn": categoryChecks,
             "detachSlot": detachSlotChecks,
             "chargeBorder": chargeChecks,
             "sampleDataOnly": true, "backingScale": window.backingScaleFactor]
@@ -134,6 +136,65 @@ private func checkChargeBorderMotion() -> [String: Any] {
 
 
 extension CardListViewController {
+    fileprivate func checkFoldedCategoryReturn() -> [String: Any] {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 348, height: 540),
+                              styleMask: [.titled, .resizable], backing: .buffered, defer: false)
+        window.contentViewController = self
+        window.orderFront(nil)
+        defer { window.orderOut(nil) }
+
+        // A linked stack with four children and a four-card manual group both show three peeks.
+        let anchor = Card.blank(category: .email)
+        let linked = (0..<4).map { _ in
+            var card = Card.blank(category: .login)
+            card.linkedIdentityIDs = [anchor.id]
+            return card
+        }
+        let groupID = UUID()
+        let peers = (0..<4).map { index in
+            var card = Card.blank(category: .note)
+            card.manualGroupID = groupID
+            card.manualGroupIsCover = index == 0
+            card.manualGroupOrder = index
+            return card
+        }
+        let cards = [anchor, Card.blank(category: .wifi)] + linked + peers
+        func show(_ category: CardCategory) {
+            let presentation = CardListPresentation.build(allCards: cards, category: category,
+                                                          searchQuery: "", privacy: .masked)
+            update(presentation: presentation, selectedID: nil, category: category, privacy: .masked,
+                   searchQuery: "", lockMode: .unlocked)
+            view.layoutSubtreeIfNeeded()
+            // The first display of a new AppKit backing layer can reset its transform.
+            window.displayIfNeeded()
+        }
+
+        var failures: [String] = []
+        var maxEdgeError: CGFloat = 0
+        for width: CGFloat in [276, 348] {
+            window.setContentSize(NSSize(width: width, height: 540))
+            show(.all)
+            show(.template(.wifi))
+            if !orderedStackViews.isEmpty || orderedSingleRowViews.count != 1 {
+                failures.append("Expected a single Wi-Fi row")
+            }
+            show(.all)
+            if orderedStackViews.count != 2 { failures.append("Missing stacks after category change") }
+            for stack in orderedStackViews {
+                let visible = stack.subviews.compactMap { $0 as? CardStackChildView }
+                    .filter { !$0.isHidden && $0.alphaValue > 0 }.sorted { $0.frame.minY < $1.frame.minY }
+                if stack.isExpanded || visible.count != 3 { failures.append("Expected three folded layers") }
+                for (child, inset) in zip(visible, CardStackMetrics.peekIndents) {
+                    guard let layer = child.layer else { failures.append("Missing backing layer"); continue }
+                    maxEdgeError = max(maxEdgeError, abs(layer.frame.minX - inset),
+                                       abs(layer.frame.maxX - stack.bounds.width))
+                }
+            }
+        }
+        return ["passed": failures.isEmpty && maxEdgeError < 0.001,
+                "maximumEdgeErrorPoints": maxEdgeError, "failures": failures]
+    }
+
     fileprivate func checkSelectedDragReturn() -> [String: Any] {
         _ = view
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 348, height: 540),

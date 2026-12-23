@@ -4270,33 +4270,15 @@ private final class CardStackGroupView: NSView {
         railView.alphaValue = geom.railOpacity
 
         let count = min(childViews.count, geom.children.count)
-        let expandedWidth = grid.align(max(40, width - CardStackMetrics.childIndent))
         for i in 0..<count {
             let cg = geom.children[i]
-            let unscaledW = max(40, width - cg.indentX)
-            let desiredVisualW = unscaledW * cg.scaleX
-            let desiredCenterX = cg.indentX + unscaledW * 0.5
-            // Keep childView frame size constant at `expandedWidth` so Auto Layout never re-runs mid-expand,
-            // preventing subview vertical jitter; horizontal peek scaling is handled purely on the layer.
-            let frameX = grid.align(desiredCenterX - expandedWidth * 0.5)
-            let frameY = grid.align(cg.y)
             let childView = childViews[i]
-            let nextFrame = NSRect(x: frameX, y: frameY, width: expandedWidth, height: cg.height)
-            if childView.frame != nextFrame {
-                childView.frame = nextFrame
-            }
-            let ratioX = desiredVisualW / expandedWidth
-            if abs(ratioX - 1) > 0.001 {
-                let cx = childView.bounds.midX
-                let cy = childView.bounds.midY
-                var t = CATransform3DIdentity
-                t = CATransform3DTranslate(t, cx, cy, 0)
-                t = CATransform3DScale(t, ratioX, 1, 1)
-                t = CATransform3DTranslate(t, -cx, -cy, 0)
-                childView.layer?.transform = t
-            } else {
-                childView.layer?.transform = CATransform3DIdentity
-            }
+            // AppKit can reset a new view's layer transform on first display. Keep the
+            // right edge and the hit area aligned with the cover in the view frame itself.
+            let childWidth = max(40, width - cg.indentX) * cg.scaleX
+            grid.setFrame(of: childView, to: NSRect(x: width - childWidth, y: cg.y,
+                                                  width: childWidth, height: cg.height))
+            childView.layer?.transform = CATransform3DIdentity
             childView.alphaValue = cg.wrapOpacity
             childView.setVisualProgress(cg.progress)
             childView.setContentOpacity(cg.contentOpacity)
